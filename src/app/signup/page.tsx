@@ -4,7 +4,7 @@ import { FRAME_NEW_EMAIL, readEmailParam } from "@/lib/auth-flow";
 import { readState } from "@/lib/demo";
 import { SignupForm } from "./signup-form";
 
-export const metadata: Metadata = { title: "Create account | Creators.app" };
+export const metadata: Metadata = { title: "Create account" };
 
 type SignupPageProps = {
   searchParams: Promise<{ email?: string | string[]; state?: string | string[] }>;

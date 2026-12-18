@@ -3,7 +3,7 @@ import { BookingsScreen } from "@/components/bookings/bookings-screen";
 import { parseBookingsView, type BookingsSearchParams } from "@/components/bookings/views";
 
 export const metadata: Metadata = {
-  title: "Bookings · Creators.app",
+  title: "Bookings",
 };
 
 export default async function BookingsPage({

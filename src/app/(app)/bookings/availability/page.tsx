@@ -3,7 +3,7 @@ import { readState } from "@/lib/demo";
 import { AvailabilityScreen } from "@/components/availability/availability-screen";
 import { AVAILABILITY_STATES } from "@/components/availability/presets";
 
-export const metadata: Metadata = { title: "Availability · Creators.app" };
+export const metadata: Metadata = { title: "Availability" };
 
 type AvailabilityPageProps = {
   searchParams: Promise<{ state?: string | string[] }>;

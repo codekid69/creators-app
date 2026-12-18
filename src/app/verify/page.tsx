@@ -3,7 +3,7 @@ import { readState } from "@/lib/demo";
 import { VerifyForm } from "./verify-form";
 
 export const metadata: Metadata = {
-  title: "Enter verification code · Creators.app",
+  title: "Enter verification code",
 };
 
 const STATES = ["filled", "error"] as const;

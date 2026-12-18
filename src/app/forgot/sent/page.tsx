@@ -12,7 +12,7 @@ import {
 } from "@/lib/auth-flow";
 import { ResendLink } from "./resend-link";
 
-export const metadata: Metadata = { title: "Check your inbox | Creators.app" };
+export const metadata: Metadata = { title: "Check your inbox" };
 
 type ResetSentPageProps = {
   searchParams: Promise<{ email?: string | string[] }>;

@@ -4,7 +4,7 @@ import { FRAME_EXISTING_EMAIL, readEmailParam } from "@/lib/auth-flow";
 import { readState } from "@/lib/demo";
 import { LoginPasswordForm } from "./login-password-form";
 
-export const metadata: Metadata = { title: "Log in | Creators.app" };
+export const metadata: Metadata = { title: "Log in" };
 
 type LoginPasswordPageProps = {
   searchParams: Promise<{ email?: string | string[]; state?: string | string[] }>;

@@ -4,7 +4,7 @@ import { readState } from "@/lib/demo";
 import { PhoneSignInForm } from "../_components/phone-sign-in-form";
 import { PHONE_SIGN_IN_STATES } from "../_components/sign-in-states";
 
-export const metadata: Metadata = { title: "Sign in with mobile | Creators.app" };
+export const metadata: Metadata = { title: "Sign in with mobile" };
 
 /** The phone card sits at the same height in both frames (it has no error state that grows it). */
 const PHONE_CARD_TOP = 262;

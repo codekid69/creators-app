@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
@@ -19,9 +19,20 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Creators.app",
-  description: "Get booked for 1:1 calls by fans and brands.",
+  metadataBase: new URL("https://creators-app-mu.vercel.app"),
+  title: { default: "Creators.app", template: "%s · Creators.app" },
+  description: "Get booked for 1:1 calls by fans and brands. Login, onboarding and bookings flows built from the Figma design.",
+  applicationName: "Creators.app",
+  openGraph: {
+    type: "website",
+    siteName: "Creators.app",
+    title: "Creators.app",
+    description: "Login, onboarding and bookings flows built from the Figma design.",
+  },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export default function RootLayout({
   children,

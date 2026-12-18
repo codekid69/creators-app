@@ -9,7 +9,7 @@ import {
 } from "@/lib/auth-flow";
 import { ResetRequestForm } from "./reset-request-form";
 
-export const metadata: Metadata = { title: "Reset password | Creators.app" };
+export const metadata: Metadata = { title: "Reset password" };
 
 type ForgotPageProps = {
   searchParams: Promise<{ email?: string | string[] }>;

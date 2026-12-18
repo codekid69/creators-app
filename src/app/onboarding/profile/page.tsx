@@ -4,7 +4,7 @@ import { PROFILE_STATES } from "./profile-state";
 import { ProfileForm } from "./profile-form";
 
 export const metadata: Metadata = {
-  title: "Complete your profile · Creators.app",
+  title: "Complete your profile",
 };
 
 type ProfilePageProps = {

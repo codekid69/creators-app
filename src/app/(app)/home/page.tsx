@@ -3,7 +3,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { creator } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Home · Creators.app",
+  title: "Home",
 };
 
 const STAT_CARDS = 4;

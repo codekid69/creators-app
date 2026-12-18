@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FRAMES, type FrameGroup } from "@/lib/frames";
 
 export const metadata: Metadata = {
-  title: "Frame index · Creators.app",
+  title: "Frame index",
 };
 
 const GROUPS: FrameGroup[] = ["Auth", "Bookings"];

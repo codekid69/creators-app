@@ -5,7 +5,7 @@ import { readState } from "@/lib/demo";
 import { EmailSignInForm } from "./_components/email-sign-in-form";
 import { EMAIL_SIGN_IN_STATES } from "./_components/sign-in-states";
 
-export const metadata: Metadata = { title: "Sign in | Creators.app" };
+export const metadata: Metadata = { title: "Sign in" };
 
 /** Card top in the frames: 175px, except Filled (Active), which Figma draws 48px lower. */
 const CARD_TOP = 175;
