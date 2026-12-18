@@ -33,7 +33,9 @@ function TabButton({
       onClick={onClick}
       className={cn(
         "h-[34px] rounded-control px-[18px] text-[14px] transition-colors",
-        active ? "bg-ink-strong font-semibold text-white" : "text-ink-secondary hover:text-ink-strong",
+        active
+          ? "bg-ink-strong font-semibold text-white"
+          : "text-ink-secondary hover:bg-surface-subtle hover:text-ink-strong active:bg-surface-subtle-hover",
       )}
     >
       {children}

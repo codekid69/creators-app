@@ -1,3 +1,5 @@
+import { cn } from "@/lib/cn";
+import { PRESSABLE } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/input";
 import { usernameSuggestions } from "./profile-state";
 
@@ -21,7 +23,10 @@ export function UsernameTaken({ id, username, lastName, onPick }: UsernameTakenP
               <button
                 type="button"
                 onClick={() => onPick(suggestion)}
-                className="h-[23px] rounded-full bg-[#f2f2f5] px-2.5 text-[12px] text-ink-strong transition-colors hover:bg-surface-subtle-hover"
+                className={cn(
+                  "h-[23px] rounded-full bg-[#f2f2f5] px-2.5 text-[12px] text-ink-strong hover:bg-surface-subtle-hover active:bg-line",
+                  PRESSABLE,
+                )}
               >
                 {suggestion}
               </button>

@@ -12,6 +12,7 @@ import {
 } from "react";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useExitPresence } from "./use-presence";
 
 type ToastAction = {
   label: string;
@@ -68,13 +69,16 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     [dismiss],
   );
 
-  const success = items[0];
+  // A dismissed toast slides back down before it unmounts; a new one replaces it at once.
+  const { present: success, closing } = useExitPresence(items[0]);
 
   return (
     <ToastContext.Provider value={api}>
       {children}
       <div aria-live="polite" role="status" className="contents">
-        {success && <SuccessToast key={success.id} toast={success} dismiss={dismiss} />}
+        {success && (
+          <SuccessToast key={success.id} toast={success} closing={closing} dismiss={dismiss} />
+        )}
       </div>
     </ToastContext.Provider>
   );
@@ -82,9 +86,11 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
 function SuccessToast({
   toast,
+  closing,
   dismiss,
 }: {
   toast: SuccessToastInput & { id: number };
+  closing: boolean;
   dismiss: (id: number) => void;
 }) {
   const { id, message, action, duration = SUCCESS_DURATION_MS, className } = toast;
@@ -100,8 +106,10 @@ function SuccessToast({
       // Frames are drawn on a 1024px tall viewport; taller captures keep the toast where the
       // design puts it (32px above the 1024px line) instead of sliding to the very bottom.
       style={{ bottom: "max(32px, calc(100vh - 992px))" }}
+      inert={closing || undefined}
       className={cn(
-        "fixed left-1/2 z-[60] flex h-[41px] -translate-x-1/2 items-center gap-3 rounded-field bg-success-strong px-4 text-[13px] font-medium whitespace-nowrap text-white shadow-toast animate-toast-in",
+        "fixed left-1/2 z-[60] flex h-[41px] -translate-x-1/2 items-center gap-3 rounded-field bg-success-strong px-4 text-[13px] font-medium whitespace-nowrap text-white shadow-toast",
+        closing ? "pointer-events-none animate-toast-out" : "animate-toast-in",
         className,
       )}
     >
@@ -114,7 +122,7 @@ function SuccessToast({
             action.onClick?.();
             onDismiss();
           }}
-          className="ml-1 font-semibold underline underline-offset-2"
+          className="ml-1 rounded-sm font-semibold underline underline-offset-2 transition-opacity hover:opacity-80 focus-visible:outline-white active:opacity-70"
         >
           {action.label}
         </button>

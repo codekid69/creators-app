@@ -27,7 +27,7 @@ export function Sidebar() {
       <p className="mt-[23px] text-[12px] leading-4 text-ink-tertiary">YOUR WEBSITE</p>
       <Link
         href="/onboarding/website"
-        className="mt-[15px] flex h-14 shrink-0 items-center gap-2.5 rounded-panel border border-line bg-white pr-[11px] pl-[11px] hover:bg-surface-subtle"
+        className="mt-[15px] flex h-14 shrink-0 items-center gap-2.5 rounded-panel border border-line bg-white pr-[11px] pl-[11px] transition-colors hover:bg-surface-subtle active:bg-surface-subtle-hover"
       >
         <Avatar initials={creator.initials} size={32} />
         <span className="flex-1 truncate text-[14px] leading-5 text-ink">{creator.websiteUrl}</span>
@@ -88,7 +88,7 @@ function NavRow({ item, active }: { item: NavItem; active: boolean }) {
       <Link
         href={item.href}
         aria-current={active ? "page" : undefined}
-        className={cn(ROW, active ? "my-px border border-line bg-white" : "hover:bg-white/70")}
+        className={cn(ROW, active ? "my-px border border-line bg-white" : "hover:bg-white/70 active:bg-white")}
       >
         {content}
       </Link>
@@ -99,7 +99,7 @@ function NavRow({ item, active }: { item: NavItem; active: boolean }) {
     <button
       type="button"
       onClick={() => toast.success({ message: `${item.label} is not part of this prototype yet` })}
-      className={cn(ROW, "hover:bg-white/70")}
+      className={cn(ROW, "hover:bg-white/70 active:bg-white")}
     >
       {content}
     </button>

@@ -3,6 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { useDismiss } from "./use-dismiss";
+import { usePresence } from "./use-presence";
 
 type PopoverProps = {
   open: boolean;
@@ -21,7 +22,8 @@ type PopoverProps = {
 
 /**
  * Floating panel anchored under its trigger (C26 copy hours). Escape or a click outside
- * closes it. Content follows the trigger in DOM order, so Tab moves straight into it.
+ * closes it. Content follows the trigger in DOM order, so Tab moves straight into it. It scales in
+ * from the corner nearest the trigger and back out the same way.
  */
 export function Popover({
   open,
@@ -35,17 +37,20 @@ export function Popover({
 }: PopoverProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   useDismiss(rootRef, onClose, open);
+  const { mounted, closing } = usePresence(open);
 
   return (
     <div ref={rootRef} className="relative inline-flex">
       {trigger}
-      {open && (
+      {mounted && (
         <div
           role="dialog"
+          inert={closing || undefined}
           aria-label={label}
           style={{ marginTop: offset }}
           className={cn(
-            "absolute top-full z-40 rounded-panel border border-line-warm bg-white shadow-popover animate-pop-in",
+            "absolute top-full z-40 rounded-panel border border-line-warm bg-white shadow-popover",
+            closing ? "pointer-events-none animate-pop-out" : "animate-pop-in",
             align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
             className,
           )}
@@ -85,7 +90,7 @@ export function MenuItem({ onSelect, icon, tone = "default", children }: MenuIte
       role="menuitem"
       onClick={onSelect}
       className={cn(
-        "flex h-9 items-center gap-2.5 rounded-control px-2.5 text-left text-[14px] transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex h-9 items-center gap-2.5 rounded-control px-2.5 text-left text-[14px] transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle active:bg-surface-subtle-hover [&_svg]:size-4 [&_svg]:shrink-0",
         tone === "danger" ? "text-danger" : "text-ink-strong",
       )}
     >

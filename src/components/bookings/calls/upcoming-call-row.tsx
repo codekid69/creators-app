@@ -4,7 +4,7 @@ import { Clock, Ellipsis, Phone, Video } from "lucide-react";
 import { nextCall, type UpcomingCall } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import { Avatar } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { Button, PRESSABLE } from "@/components/ui/button";
 import type { CallState } from "../views";
 
 type UpcomingCallRowProps = {
@@ -66,7 +66,10 @@ export function UpcomingCallRow({
         aria-expanded={menuOpen}
         aria-controls={menuOpen ? menuId : undefined}
         onClick={(event) => onToggleMenu(event.currentTarget)}
-        className="ml-4 inline-flex size-[33px] items-center justify-center rounded-control text-ink transition-colors hover:bg-surface-subtle"
+        className={cn(
+          "ml-4 inline-flex size-[33px] items-center justify-center rounded-control text-ink hover:bg-surface-subtle active:bg-surface-subtle-hover",
+          PRESSABLE,
+        )}
       >
         <Ellipsis aria-hidden className="size-4" strokeWidth={1.5} />
       </button>

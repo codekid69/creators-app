@@ -30,7 +30,7 @@ export function PasswordInput({ defaultVisible = false, className, ...props }: P
           aria-label="Show password"
           aria-pressed={visible}
           onClick={() => setVisible((current) => !current)}
-          className="-m-1 flex size-7 items-center justify-center rounded-control text-ink transition-colors hover:text-ink-strong"
+          className="-m-1 flex size-7 items-center justify-center rounded-control text-ink transition-colors hover:bg-surface-subtle hover:text-ink-strong active:bg-surface-subtle-hover"
         >
           <Eye aria-hidden className="size-5" strokeWidth={1.75} />
         </button>

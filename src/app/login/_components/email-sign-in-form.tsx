@@ -8,6 +8,7 @@ import { AuthCard, AuthCardDivider } from "@/components/auth/auth-card";
 import { Button, buttonClassName } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
 import { AppleIcon, GoogleIcon } from "@/components/ui/social-icons";
+import { usePendingAction } from "@/components/ui/use-pending-action";
 import { isExistingAccount, isValidEmail } from "@/lib/demo";
 import { MethodSwitchLink } from "./method-switch-link";
 import { SignInHeader } from "./sign-in-header";
@@ -38,6 +39,7 @@ export function EmailSignInForm({ initialState, initialEmail = "" }: EmailSignIn
   const router = useRouter();
   const [email, setEmail] = useState(initialState ? PRESET_EMAIL[initialState] : initialEmail);
   const [showError, setShowError] = useState(initialState === "error");
+  const submit = usePendingAction();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -47,7 +49,7 @@ export function EmailSignInForm({ initialState, initialEmail = "" }: EmailSignIn
       return;
     }
     const next = isExistingAccount(value) ? "/login/password" : "/signup";
-    router.push(`${next}?email=${encodeURIComponent(value)}`);
+    submit.run(() => router.push(`${next}?email=${encodeURIComponent(value)}`));
   }
 
   return (
@@ -69,6 +71,7 @@ export function EmailSignInForm({ initialState, initialEmail = "" }: EmailSignIn
           inputMode="email"
           placeholder="you@email.com"
           value={email}
+          readOnly={submit.pending}
           onChange={(event) => {
             setEmail(event.target.value);
             setShowError(false);
@@ -81,6 +84,8 @@ export function EmailSignInForm({ initialState, initialEmail = "" }: EmailSignIn
           size="lg"
           fullWidth
           disabled={email.trim() === ""}
+          loading={submit.pending}
+          loadingLabel="Continuing…"
           className={showError ? "mt-[23px]" : "mt-6"}
         >
           Continue with Email

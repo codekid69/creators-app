@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { cn } from "@/lib/cn";
+import { PRESSABLE } from "@/components/ui/button";
 import { CustomizePanel, WebsiteBenefits } from "./customize-panel";
 import { DEFAULT_SITE_THEME, findSiteColor, findSiteFont, type SiteTheme } from "./site-theme";
 import { SitePreview } from "./site-preview";
 
 /** The 64px page CTAs are larger than any shared Button size, so they carry their own classes. */
-const CTA =
-  "inline-flex h-16 items-center justify-center rounded-[6px] px-[21px] pt-px text-[17px] whitespace-nowrap transition-colors";
+const CTA = cn(
+  "inline-flex h-16 items-center justify-center rounded-[6px] px-[21px] pt-px text-[17px] whitespace-nowrap",
+  PRESSABLE,
+);
 
 /** 3g: preview of the creator's site with colour and font pickers, then on to the dashboard. */
 export function WebsiteSetup() {

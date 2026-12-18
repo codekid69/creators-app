@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Check, X } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { PRESSABLE } from "@/components/ui/button";
 import { isTimeInUse, type Range } from "./model";
 import { TimeSelect } from "./time-select";
 
@@ -54,7 +56,10 @@ export function HoursEditor({ day, initial, taken, onConfirm, onCancel, startOpe
         aria-label="Add these hours"
         disabled={!valid}
         onClick={() => onConfirm(range)}
-        className="ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] bg-ink-strong text-white transition-colors hover:bg-night-hover disabled:cursor-not-allowed disabled:opacity-40"
+        className={cn(
+          "ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] bg-ink-strong text-white enabled:hover:bg-night-hover disabled:cursor-not-allowed disabled:opacity-40",
+          PRESSABLE,
+        )}
       >
         <Check aria-hidden className="size-3.5" strokeWidth={2} />
       </button>
@@ -62,7 +67,10 @@ export function HoursEditor({ day, initial, taken, onConfirm, onCancel, startOpe
         type="button"
         aria-label="Cancel"
         onClick={onCancel}
-        className="ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] border border-line-warm text-ink-tertiary transition-colors hover:bg-white hover:text-ink-strong"
+        className={cn(
+          "ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] border border-line-warm text-ink-tertiary hover:bg-white hover:text-ink-strong",
+          PRESSABLE,
+        )}
       >
         <X aria-hidden className="size-3.5" strokeWidth={1.5} />
       </button>

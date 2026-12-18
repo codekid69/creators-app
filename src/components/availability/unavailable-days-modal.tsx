@@ -49,7 +49,8 @@ export function UnavailableDaysModal({ open, existing, initial, onClose, onAdd }
       // The frame sets the close button level with the title.
       className="rounded-[24px] pt-[27px] [&>button:first-child]:top-6"
     >
-      {open && <UnavailableDaysForm existing={existing} initial={initial} onCancel={onClose} onAdd={onAdd} />}
+      {/* Modal only mounts its children while shown, so each opening starts a fresh form. */}
+      <UnavailableDaysForm existing={existing} initial={initial} onCancel={onClose} onAdd={onAdd} />
     </Modal>
   );
 }
@@ -61,7 +62,10 @@ type FormProps = {
   onAdd: (selection: UnavailableSelection) => void;
 };
 
-function UnavailableDaysForm({ existing, initial, onCancel, onAdd }: FormProps) {
+function UnavailableDaysForm({ existing: existingAtOpen, initial, onCancel, onAdd }: FormProps) {
+  // Read once: the list grows on Add while the modal is still fading out, and the calendar
+  // should not redraw the new days as taken mid-exit.
+  const [existing] = useState(existingAtOpen);
   const noteId = useId();
   const [view, setView] = useState({
     year: initial?.from.year ?? DEMO_TODAY.year,
@@ -150,7 +154,7 @@ function UnavailableDaysForm({ existing, initial, onCancel, onAdd }: FormProps) 
                     className={cn(
                       "flex h-9 w-full items-center justify-center text-[13px] tracking-[-0.01em] transition-colors disabled:cursor-not-allowed",
                       past ? "text-ink-disabled/70" : taken ? "text-ink-muted" : "text-ink-strong",
-                      !inRange && !past && !taken && "rounded-control hover:bg-surface-subtle",
+                      !inRange && !past && !taken && "rounded-control hover:bg-surface-subtle active:bg-surface-subtle-hover",
                       inRange && "bg-line font-semibold",
                       (isStart || isEnd) && "bg-ink-strong text-white",
                       isStart && "rounded-l-control",
@@ -231,7 +235,7 @@ function CalendarNav({ label, onClick, children }: { label: string; onClick: () 
       type="button"
       aria-label={label}
       onClick={onClick}
-      className="inline-flex size-7 items-center justify-center rounded-control text-ink-tertiary transition-colors hover:bg-surface-subtle hover:text-ink-strong"
+      className="inline-flex size-7 items-center justify-center rounded-control text-ink-tertiary transition-colors hover:bg-surface-subtle hover:text-ink-strong active:bg-surface-subtle-hover"
     >
       {children}
     </button>

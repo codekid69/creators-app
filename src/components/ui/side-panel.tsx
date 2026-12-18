@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { CloseButton } from "./close-button";
 import { Portal } from "./portal";
 import { useFocusTrap } from "./use-focus-trap";
+import { usePresence } from "./use-presence";
 
 type SidePanelProps = {
   open: boolean;
@@ -17,7 +18,10 @@ type SidePanelProps = {
   className?: string;
 };
 
-/** Right-hand sheet over a light scrim (C23 View details). Same keyboard rules as Modal. */
+/**
+ * Right-hand sheet over a light scrim (C23 View details). Same keyboard rules as Modal. It slides
+ * in from the right edge and back out the same way when `open` turns false.
+ */
 export function SidePanel({
   open,
   onClose,
@@ -27,14 +31,18 @@ export function SidePanel({
   className,
 }: SidePanelProps) {
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
+  const { mounted, closing } = usePresence(open);
   useFocusTrap(panel, open, onClose);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   return (
     <Portal>
       <div
-        className="fixed inset-0 z-50 bg-scrim-panel animate-fade-in"
+        className={cn(
+          "fixed inset-0 z-50 overflow-hidden bg-scrim-panel",
+          closing ? "pointer-events-none animate-fade-out" : "animate-fade-in",
+        )}
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) onClose();
         }}
@@ -47,7 +55,8 @@ export function SidePanel({
           tabIndex={-1}
           style={{ width }}
           className={cn(
-            "absolute inset-y-0 right-0 flex max-w-full flex-col overflow-y-auto rounded-l-dialog bg-white shadow-panel outline-none animate-panel-in",
+            "absolute inset-y-0 right-0 flex max-w-full flex-col overflow-y-auto rounded-l-dialog bg-white shadow-panel outline-none",
+            closing ? "animate-panel-out" : "animate-panel-in",
             className,
           )}
         >

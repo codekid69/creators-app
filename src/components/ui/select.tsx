@@ -4,6 +4,7 @@ import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "rea
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useDismiss } from "./use-dismiss";
+import { usePresence } from "./use-presence";
 
 /** outline: bordered 40px trigger (time zone). soft: grey 30px trigger (booking rules). */
 export type SelectVariant = "outline" | "soft";
@@ -48,6 +49,7 @@ export function Select({
   }
 
   useDismiss(rootRef, close, open);
+  const list = usePresence(open);
 
   function openList() {
     setActiveIndex(Math.max(0, options.indexOf(value)));
@@ -108,14 +110,16 @@ export function Select({
         {value}
         <ChevronDown aria-hidden className="size-3.5 text-ink-tertiary" strokeWidth={1.5} />
       </button>
-      {open && (
+      {list.mounted && (
         <ul
           id={listId}
           role="listbox"
           aria-label={label}
+          inert={list.closing || undefined}
           className={cn(
-            "absolute top-full z-40 mt-1.5 max-h-72 min-w-full overflow-y-auto rounded-panel border border-line-warm bg-white p-1.5 shadow-popover animate-pop-in",
-            align === "end" ? "right-0" : "left-0",
+            "absolute top-full z-40 mt-1.5 max-h-72 min-w-full overflow-y-auto rounded-panel border border-line-warm bg-white p-1.5 shadow-popover",
+            list.closing ? "pointer-events-none animate-pop-out" : "animate-pop-in",
+            align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
           )}
         >
           {options.map((option, index) => (

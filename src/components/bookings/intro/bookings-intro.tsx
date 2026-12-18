@@ -43,7 +43,7 @@ export function BookingsIntro({ onStart, onSetHours }: BookingsIntroProps) {
           <p className="mt-[19px] text-[16px] leading-[25px] text-night-label">{introCopy.body}</p>
           <Button
             variant="secondary"
-            className="mt-[17px] h-12 rounded-field border-0 px-[22px] text-[15px]"
+            className="mt-[17px] h-12 rounded-field border-0 px-[22px] text-[15px] focus-visible:outline-white"
             onClick={onStart}
           >
             {introCopy.cta}

@@ -105,7 +105,7 @@ export function OtpInput({
             "size-14 rounded-control border bg-white text-center text-[20px] caret-ink-strong outline-none transition-colors selection:bg-transparent",
             invalid
               ? "border-[1.5px] border-danger-strong text-danger-strong"
-              : "border-line text-ink-strong focus:border-ink-strong",
+              : "border-line text-ink-strong hover:border-line-control focus:border-ink-strong",
           )}
         />
       ))}

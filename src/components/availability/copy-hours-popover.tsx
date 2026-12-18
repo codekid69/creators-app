@@ -42,7 +42,7 @@ export function CopyHoursPopover({ source, week, open, onOpenChange, onCopy }: C
           onClick={() => onOpenChange(!open)}
           className={cn(
             "h-5 text-[12px] tracking-[-0.02em] leading-5 transition-colors disabled:cursor-not-allowed",
-            open ? "font-semibold text-ink-strong" : "text-ink-muted hover:text-ink-strong",
+            open ? "font-semibold text-ink-strong" : "text-ink-muted enabled:hover:text-ink-strong",
           )}
         >
           Copy
@@ -69,7 +69,10 @@ type CopyHoursFormProps = {
   onCopy: (days: DayName[]) => void;
 };
 
-function CopyHoursForm({ source, week, onCancel, onCopy }: CopyHoursFormProps) {
+function CopyHoursForm({ source: sourceAtOpen, week: weekAtOpen, onCancel, onCopy }: CopyHoursFormProps) {
+  // Read once: copying updates the week while the popover is still scaling out, and the list
+  // should not flip to "Same hours" mid-exit.
+  const [{ source, week }] = useState({ source: sourceAtOpen, week: weekAtOpen });
   const targets = week.filter((entry) => entry.day !== source.day);
   const isSame = (entry: DaySchedule) => entry.enabled && sameRanges(entry.ranges, source.ranges);
   const sameDays = targets.filter(isSame);
@@ -165,7 +168,7 @@ function DayOption({ day, checked, disabled, hint, onToggle }: DayOptionProps) {
             "peer absolute inset-0 m-0 appearance-none rounded-[5px] border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong",
             disabled
               ? "border-line-control bg-surface-warm"
-              : "cursor-pointer border-line-control bg-white checked:border-ink-strong checked:bg-ink-strong",
+              : "cursor-pointer border-line-control bg-white checked:border-ink-strong checked:bg-ink-strong not-checked:hover:border-ink-muted",
           )}
         />
         <Check

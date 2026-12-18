@@ -1,9 +1,11 @@
 "use client";
 
 import { useId, useState } from "react";
+import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
 import { Portal } from "@/components/ui/portal";
 import { useFocusTrap } from "@/components/ui/use-focus-trap";
+import { useExitPresence } from "@/components/ui/use-presence";
 
 /** Leaving the page (C41) or switching to the Pricing tab (C42) with unsaved changes. */
 export type UnsavedReason = "leave" | "switch-tab";
@@ -32,15 +34,20 @@ export function UnsavedChangesDialog({ reason, onDiscard, onSave, onStay }: Unsa
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const titleId = useId();
   const bodyId = useId();
+  // The copy of the last reason stays on screen while the dialog fades out.
+  const { present, closing } = useExitPresence(reason);
   useFocusTrap(panel, reason !== null, onStay);
 
-  if (!reason) return null;
-  const copy = COPY[reason];
+  if (!present) return null;
+  const copy = COPY[present];
 
   return (
     <Portal>
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-scrim-modal p-4 animate-fade-in"
+        className={cn(
+          "fixed inset-0 z-50 flex items-center justify-center bg-scrim-modal p-4",
+          closing ? "pointer-events-none animate-fade-out" : "animate-fade-in",
+        )}
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) onStay();
         }}
@@ -52,7 +59,10 @@ export function UnsavedChangesDialog({ reason, onDiscard, onSave, onStay }: Unsa
           aria-labelledby={titleId}
           aria-describedby={bodyId}
           tabIndex={-1}
-          className="w-full max-w-[440px] rounded-dialog bg-white px-6 pt-[25px] pb-[23px] shadow-modal outline-none animate-pop-in"
+          className={cn(
+            "w-full max-w-[440px] rounded-dialog bg-white px-6 pt-[25px] pb-[23px] shadow-modal outline-none",
+            closing ? "animate-pop-out" : "animate-pop-in",
+          )}
         >
           <h2 id={titleId} className="text-[19px] leading-7 font-semibold text-ink-strong">
             Save changes to availability?

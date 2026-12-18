@@ -1,9 +1,12 @@
+"use client";
+
 import { Calendar1, Check, ChevronRight, Clock } from "lucide-react";
 import type { FanRequest } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import { Avatar } from "@/components/ui/avatar";
 import { Pill } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { usePendingAction } from "@/components/ui/use-pending-action";
 import { CallKindIcon } from "./call-kind-icon";
 
 export type RequestCardDetail = "summary" | "compact" | "detailed";
@@ -33,6 +36,7 @@ export function RequestCard({
 }: RequestCardProps) {
   const detailed = detail === "detailed";
   const conflictNote = detail === "summary" ? undefined : request.conflictNote;
+  const accepting = usePendingAction();
 
   return (
     <article
@@ -97,7 +101,7 @@ export function RequestCard({
         <button
           type="button"
           onClick={onViewDetails}
-          className="flex items-center gap-[5px] rounded-control text-[13.5px] leading-5 text-ink hover:text-ink-strong"
+          className="flex items-center gap-[5px] rounded-control text-[13.5px] leading-5 text-ink transition-colors hover:text-ink-strong"
         >
           View details
           <ChevronRight aria-hidden className="size-3.5" strokeWidth={1.5} />
@@ -107,11 +111,17 @@ export function RequestCard({
             variant="secondary"
             size="sm"
             className="h-[35px] px-[14px] text-[13px]"
+            disabled={accepting.pending}
             onClick={onDecline}
           >
             Decline
           </Button>
-          <Button size="sm" className="px-[13px] text-[13px]" onClick={onAccept}>
+          <Button
+            size="sm"
+            className="px-[13px] text-[13px]"
+            loading={accepting.pending}
+            onClick={() => accepting.run(onAccept)}
+          >
             {detailed && <Check aria-hidden className="size-4" strokeWidth={1.75} />}
             Accept
           </Button>

@@ -19,7 +19,7 @@ export function PageHeader({ title, description, actions, back, className }: Pag
       {back && (
         <Link
           href={back.href}
-          className="-mt-1.5 mb-[23px] flex w-fit items-center gap-1.5 text-[13px] leading-5 text-ink-secondary hover:text-ink-strong"
+          className="-mt-1.5 mb-[23px] flex w-fit items-center gap-1.5 rounded-sm text-[13px] leading-5 text-ink-secondary transition-colors hover:text-ink-strong"
         >
           <ArrowLeft aria-hidden className="size-3.5" strokeWidth={1.5} />
           {back.label}

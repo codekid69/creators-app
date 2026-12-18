@@ -28,7 +28,7 @@ export function CustomizePanel({ theme, onChange }: CustomizePanelProps) {
           {SITE_COLORS.map((color) => {
             const selected = theme.color === color.id;
             return (
-              <label key={color.id} className="flex w-12 flex-col items-center gap-[6px]">
+              <label key={color.id} className="group flex w-12 cursor-pointer flex-col items-center gap-[6px]">
                 <input
                   type="radio"
                   name="site-color"
@@ -40,8 +40,8 @@ export function CustomizePanel({ theme, onChange }: CustomizePanelProps) {
                 <span
                   aria-hidden
                   className={cn(
-                    "flex size-12 items-center justify-center rounded-full border-2 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink-strong",
-                    selected ? "border-[#17171c]" : "border-transparent",
+                    "flex size-12 items-center justify-center rounded-full border-2 transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink-strong",
+                    selected ? "border-[#17171c]" : "border-transparent group-hover:border-line-control",
                   )}
                 >
                   <span className="size-9 rounded-full" style={{ backgroundColor: color.value }} />
@@ -62,7 +62,7 @@ export function CustomizePanel({ theme, onChange }: CustomizePanelProps) {
               <label
                 key={font.id}
                 className={cn(
-                  "flex items-center gap-[12px] rounded-[8px] bg-surface-warm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink-strong",
+                  "flex cursor-pointer items-center gap-[12px] rounded-[8px] bg-surface-warm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink-strong",
                   selected
                     ? "-my-px h-[46px] border-2 border-[#17171c] pl-[14px]"
                     : "h-11 border border-line pl-[15px] hover:border-line-control",

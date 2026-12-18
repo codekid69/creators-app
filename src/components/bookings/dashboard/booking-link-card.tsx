@@ -1,5 +1,7 @@
 import { ArrowUpRight, Link2 } from "lucide-react";
 import { creator } from "@/lib/data";
+import { cn } from "@/lib/cn";
+import { PRESSABLE } from "@/components/ui/button";
 import { bookingLinkCopy } from "../copy";
 
 type BookingLinkCardProps = {
@@ -24,7 +26,10 @@ export function BookingLinkCard({ onCopy, onPreview }: BookingLinkCardProps) {
         <button
           type="button"
           onClick={onCopy}
-          className="h-[38px] rounded-control border border-line bg-white px-3.5 text-[13px] font-semibold text-ink-strong hover:bg-surface-subtle"
+          className={cn(
+            "h-[38px] rounded-control border border-line bg-white px-3.5 text-[13px] font-semibold text-ink-strong hover:bg-surface-subtle active:bg-surface-subtle-hover",
+            PRESSABLE,
+          )}
         >
           {bookingLinkCopy.copy}
         </button>
@@ -32,7 +37,7 @@ export function BookingLinkCard({ onCopy, onPreview }: BookingLinkCardProps) {
       <button
         type="button"
         onClick={onPreview}
-        className="mt-3 flex items-center gap-1.5 rounded-control text-[12px] text-ink hover:text-ink-strong"
+        className="mt-3 flex items-center gap-1.5 rounded-control text-[12px] text-ink transition-colors hover:text-ink-strong"
       >
         <ArrowUpRight aria-hidden className="size-3" strokeWidth={1.5} />
         {bookingLinkCopy.preview}

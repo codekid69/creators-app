@@ -135,7 +135,7 @@ export function BookingsDashboard({
     <button
       type="button"
       onClick={() => actions.onUnavailable(bookingsCopy.pastCalls)}
-      className="flex items-center gap-1.5 rounded-control text-[14px] leading-5 text-ink hover:text-ink-strong"
+      className="flex items-center gap-1.5 rounded-control text-[14px] leading-5 text-ink transition-colors hover:text-ink-strong"
     >
       {bookingsCopy.pastCalls}
       <ChevronRight aria-hidden className="size-3.5" strokeWidth={1.5} />

@@ -7,21 +7,25 @@ import { Avatar } from "@/components/ui/avatar";
 import { Pill } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SidePanel } from "@/components/ui/side-panel";
+import { usePendingAction } from "@/components/ui/use-pending-action";
 import { panelCopy } from "../copy";
 
 type RequestPanelProps = {
   request: FanRequest;
+  /** False while the panel slides back out. */
+  open: boolean;
   onClose: () => void;
   onDecline: () => void;
   onAccept: () => void;
 };
 
 /** C23: a fan request in full, in the right-hand side panel. */
-export function RequestPanel({ request, onClose, onDecline, onAccept }: RequestPanelProps) {
+export function RequestPanel({ request, open, onClose, onDecline, onAccept }: RequestPanelProps) {
   const KindIcon = request.kind === "video" ? Video : Phone;
+  const accepting = usePendingAction();
 
   return (
-    <SidePanel open onClose={onClose} label={`Request from ${request.name}`}>
+    <SidePanel open={open} onClose={onClose} label={`Request from ${request.name}`}>
       <div className="flex flex-1 flex-col px-7 pb-[29px]">
         <header className="flex gap-3.5 border-b border-line pt-[27px] pb-[19px]">
           <Avatar initials={request.initial} tone="light" size={52} className="text-[20px] font-semibold" />
@@ -66,10 +70,15 @@ export function RequestPanel({ request, onClose, onDecline, onAccept }: RequestP
         )}
 
         <footer className="mt-auto flex justify-end gap-2.5 border-t border-line pt-[17px]">
-          <Button variant="danger-outline" className="w-[89px]" onClick={onDecline}>
+          <Button
+            variant="danger-outline"
+            className="w-[89px]"
+            disabled={accepting.pending}
+            onClick={onDecline}
+          >
             Decline
           </Button>
-          <Button className="w-[84px]" onClick={onAccept}>
+          <Button className="w-[84px]" loading={accepting.pending} onClick={() => accepting.run(onAccept)}>
             Accept
           </Button>
         </footer>

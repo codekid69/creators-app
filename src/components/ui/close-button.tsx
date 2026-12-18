@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { PRESSABLE } from "./button";
 
 type CloseButtonProps = ComponentPropsWithoutRef<"button"> & { label?: string };
 
@@ -11,7 +12,8 @@ export function CloseButton({ label = "Close", className, ...props }: CloseButto
       type="button"
       aria-label={label}
       className={cn(
-        "inline-flex size-7 items-center justify-center rounded-control text-ink-secondary transition-colors hover:bg-surface-subtle hover:text-ink-strong",
+        "inline-flex size-7 items-center justify-center rounded-control text-ink-secondary hover:bg-surface-subtle hover:text-ink-strong active:bg-surface-subtle-hover",
+        PRESSABLE,
         className,
       )}
       {...props}

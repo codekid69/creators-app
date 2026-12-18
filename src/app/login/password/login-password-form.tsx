@@ -7,6 +7,7 @@ import { AccountStep } from "@/components/auth/account-step";
 import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/input";
+import { usePendingAction } from "@/components/ui/use-pending-action";
 import { AFTER_LOG_IN_HREF, forgotHref, signInHref } from "@/lib/auth-flow";
 import { isCorrectPassword } from "@/lib/demo";
 
@@ -27,14 +28,19 @@ export function LoginPasswordForm({ email, state }: LoginPasswordFormProps) {
   const router = useRouter();
   const [password, setPassword] = useState(state ? FRAME_PASSWORD : "");
   const [incorrect, setIncorrect] = useState(state === "error");
+  const submit = usePendingAction();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isCorrectPassword(password)) {
-      router.push(AFTER_LOG_IN_HREF);
-    } else {
-      setIncorrect(true);
-    }
+    // The password is checked "on the server", so a wrong one also waits before it errors.
+    submit.run(() => {
+      if (isCorrectPassword(password)) {
+        router.push(AFTER_LOG_IN_HREF);
+      } else {
+        setIncorrect(true);
+        submit.reset();
+      }
+    });
   }
 
   return (
@@ -53,6 +59,7 @@ export function LoginPasswordForm({ email, state }: LoginPasswordFormProps) {
           autoComplete="current-password"
           placeholder="Enter your password"
           value={password}
+          readOnly={submit.pending}
           invalid={incorrect}
           className={incorrect ? "inset-ring inset-ring-danger-strong/50" : undefined}
           aria-describedby={incorrect ? ERROR_ID : undefined}
@@ -76,7 +83,15 @@ export function LoginPasswordForm({ email, state }: LoginPasswordFormProps) {
           </Link>
         </div>
 
-        <Button type="submit" size="lg" fullWidth disabled={!password} className="mt-6">
+        <Button
+          type="submit"
+          size="lg"
+          fullWidth
+          disabled={!password}
+          loading={submit.pending}
+          loadingLabel="Signing in…"
+          className="mt-6"
+        >
           Log In
         </Button>
       </form>

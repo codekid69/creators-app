@@ -46,10 +46,12 @@ type CropPhotoDialogProps = {
   onSave: (photo: string) => void;
   /** The file could not be read as an image. */
   onError: () => void;
+  /** True while the dialog animates out. */
+  closing?: boolean;
 };
 
 /** 3f "Crop Photo (After Upload)": drag to position, slide to zoom, save the circle. */
-export function CropPhotoDialog({ src, onCancel, onSave, onError }: CropPhotoDialogProps) {
+export function CropPhotoDialog({ src, onCancel, onSave, onError, closing }: CropPhotoDialogProps) {
   const imageRef = useRef<HTMLImageElement | null>(null);
   const dragRef = useRef<{ pointer: Point; offset: Point } | null>(null);
   const onErrorRef = useRef(onError);
@@ -162,6 +164,7 @@ export function CropPhotoDialog({ src, onCancel, onSave, onError }: CropPhotoDia
       title="Crop your photo"
       description="For best results, use a PNG or JPG image at least 300 × 300px."
       onClose={onCancel}
+      closing={closing}
     >
       <div
         role="group"

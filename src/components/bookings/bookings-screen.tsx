@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { creator, fanRequests, notifications, type FanRequest } from "@/lib/data";
 import { useToast } from "@/components/ui/toast";
+import { useExitPresence } from "@/components/ui/use-presence";
 import { BookingsDashboard, type DashboardActions, type DashboardLayout } from "./dashboard/bookings-dashboard";
 import { BookingsIntro } from "./intro/bookings-intro";
 import { DeclineModal } from "./requests/decline-modal";
@@ -38,6 +39,17 @@ export function BookingsScreen({ view }: { view: BookingsView }) {
     goToDashboard();
   });
 
+  // The panel and modal always show the request they name, even if it was declined earlier.
+  const pinned = view.kind === "details" || view.kind === "decline" ? view.requestId : undefined;
+  const active = pinned ? findRequest(pinned) : undefined;
+  // Both overlays keep their request on screen while they animate out after the URL moves on.
+  const { present: panelRequest, closing: panelClosing } = useExitPresence(
+    view.kind === "details" ? active : undefined,
+  );
+  const { present: declineRequest, closing: declineClosing } = useExitPresence(
+    view.kind === "decline" ? active : undefined,
+  );
+
   const isPlainLanding = view.kind === "landing" && !view.forced;
   if (isPlainLanding && !storage.ready) return null;
 
@@ -56,14 +68,11 @@ export function BookingsScreen({ view }: { view: BookingsView }) {
     );
   }
 
-  // The panel and modal always show the request they name, even if it was declined earlier.
-  const pinned = view.kind === "details" || view.kind === "decline" ? view.requestId : undefined;
   // Forced call-timing states (C48 to C50) always draw both requests, as their frames do.
   const forced = view.kind === "landing" && view.forced;
   const hidden = new Set<RequestId>([...(forced ? [] : storage.declined), ...accepted]);
   if (view.kind === "declined") hidden.add(view.requestId);
   const requests = fanRequests.filter((request) => request.id === pinned || !hidden.has(request.id));
-  const active = pinned ? findRequest(pinned) : undefined;
 
   function accept(request: FanRequest) {
     setAccepted((current) => [...current, request.id]);
@@ -96,22 +105,24 @@ export function BookingsScreen({ view }: { view: BookingsView }) {
         actions={actions}
       />
 
-      {view.kind === "details" && active && (
+      {panelRequest && (
         <RequestPanel
-          request={active}
+          request={panelRequest}
+          open={!panelClosing}
           onClose={goToDashboard}
-          onDecline={() => router.push(bookingsHref.decline(active.id))}
-          onAccept={() => accept(active)}
+          onDecline={() => router.push(bookingsHref.decline(panelRequest.id))}
+          onAccept={() => accept(panelRequest)}
         />
       )}
 
-      {view.kind === "decline" && active && (
+      {declineRequest && (
         <DeclineModal
-          request={active}
+          request={declineRequest}
+          open={!declineClosing}
           onClose={goToDashboard}
           onConfirm={() => {
-            storage.setDeclined(active.id, true);
-            router.push(bookingsHref.declined(active.id));
+            storage.setDeclined(declineRequest.id, true);
+            router.push(bookingsHref.declined(declineRequest.id));
           }}
         />
       )}

@@ -49,7 +49,7 @@ export function NextCallCard({ state, onJoin }: NextCallCardProps) {
         fullWidth
         disabled={state === "default"}
         onClick={onJoin}
-        className={cn("mt-3.5 rounded-field text-[13px]", ACTION_STYLES[state])}
+        className={cn("mt-3.5 rounded-field text-[13px] focus-visible:outline-white", ACTION_STYLES[state])}
       >
         {copy.action}
       </Button>

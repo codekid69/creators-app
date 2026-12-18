@@ -33,7 +33,7 @@ export function AvailabilityTabs({ active, onSelect, className }: AvailabilityTa
             onClick={() => !selected && onSelect(id)}
             className={cn(
               "flex h-9 items-center gap-2.5 rounded-control px-[18px] text-[14px] font-semibold transition-colors",
-              selected ? "bg-ink-strong text-white" : "text-ink-secondary hover:bg-surface-subtle hover:text-ink-strong",
+              selected ? "bg-ink-strong text-white" : "text-ink-secondary hover:bg-surface-subtle hover:text-ink-strong active:bg-surface-subtle-hover",
             )}
           >
             <Icon aria-hidden className="size-4" strokeWidth={1.5} />

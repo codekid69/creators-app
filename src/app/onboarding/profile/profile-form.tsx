@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { AuthCard } from "@/components/auth/auth-card";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { Button } from "@/components/ui/button";
+import { usePendingAction } from "@/components/ui/use-pending-action";
+import { useExitPresence } from "@/components/ui/use-presence";
 import { cn } from "@/lib/cn";
 import { isUsernameTaken } from "@/lib/demo";
 import { AvatarPicker } from "./avatar-picker";
@@ -37,6 +39,9 @@ export function ProfileForm({ initialState }: ProfileFormProps) {
   const { firstName, lastName, username, photo, photoError, usernameTaken, dialog } = values;
 
   const complete = Boolean(firstName.trim() && lastName.trim() && username.trim());
+  const submit = usePendingAction();
+  // A closed photo dialog stays on screen while it scales back out.
+  const { present: shownDialog, closing: dialogClosing } = useExitPresence(dialog);
 
   function update(patch: Partial<ProfileValues>) {
     setValues((current) => ({ ...current, ...patch }));
@@ -70,9 +75,20 @@ export function ProfileForm({ initialState }: ProfileFormProps) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isUsernameTaken(username)) update({ usernameTaken: true });
-    else if (!photo) update({ photoError: "photo-required" });
-    else router.push("/onboarding/website");
+    const taken = isUsernameTaken(username);
+    // A missing photo is caught on the spot; a taken username is the server's answer, so it waits.
+    if (!taken && !photo) {
+      update({ photoError: "photo-required" });
+      return;
+    }
+    submit.run(() => {
+      if (taken) {
+        update({ usernameTaken: true });
+        submit.reset();
+      } else {
+        router.push("/onboarding/website");
+      }
+    });
   }
 
   return (
@@ -159,6 +175,8 @@ export function ProfileForm({ initialState }: ProfileFormProps) {
             size="lg"
             fullWidth
             disabled={!complete || photoError !== null}
+            loading={submit.pending}
+            loadingLabel="Saving profile…"
             className={cn(
               "mt-[23px] font-medium",
               photoError && "disabled:bg-ink-muted disabled:text-white",
@@ -170,9 +188,10 @@ export function ProfileForm({ initialState }: ProfileFormProps) {
         </form>
       </AuthCard>
 
-      {dialog?.kind === "crop" && (
+      {shownDialog?.kind === "crop" && (
         <CropPhotoDialog
-          src={dialog.src}
+          src={shownDialog.src}
+          closing={dialogClosing}
           onCancel={closeDialog}
           onSave={(saved) => {
             closeDialog();
@@ -181,8 +200,8 @@ export function ProfileForm({ initialState }: ProfileFormProps) {
           onError={handleUploadFailed}
         />
       )}
-      {dialog?.kind === "upload-failed" && (
-        <UploadFailedDialog onCancel={closeDialog} onRetry={handleRetry} />
+      {shownDialog?.kind === "upload-failed" && (
+        <UploadFailedDialog closing={dialogClosing} onCancel={closeDialog} onRetry={handleRetry} />
       )}
     </AuthLayout>
   );

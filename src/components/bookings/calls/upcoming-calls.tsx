@@ -3,7 +3,10 @@
 import { useId, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { upcomingCalls, type UpcomingCall } from "@/lib/data";
+import { cn } from "@/lib/cn";
+import { PRESSABLE } from "@/components/ui/button";
 import { useDismiss } from "@/components/ui/use-dismiss";
+import { usePresence } from "@/components/ui/use-presence";
 import type { CallState } from "../views";
 import { UpcomingCallRow } from "./upcoming-call-row";
 
@@ -38,6 +41,7 @@ function UpcomingCallList({
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const menuId = useId();
   const menuOpen = menuFor !== null;
+  const menu = usePresence(menuOpen);
 
   useDismiss(
     rootRef,
@@ -67,12 +71,16 @@ function UpcomingCallList({
           />
         ))}
       </ul>
-      {menuOpen && (
+      {menu.mounted && (
         <div
           id={menuId}
           role="menu"
           aria-label="Upcoming call actions"
-          className="mt-[45px] flex justify-center pl-[38px]"
+          inert={menu.closing || undefined}
+          className={cn(
+            "mt-[45px] flex origin-top justify-center pl-[38px]",
+            menu.closing ? "pointer-events-none animate-pop-out" : "animate-pop-in",
+          )}
         >
           <button
             type="button"
@@ -82,7 +90,10 @@ function UpcomingCallList({
               setMenuFor(null);
               onCancelAll();
             }}
-            className="h-[49px] w-[200px] rounded-field border border-line bg-danger-badge text-[13px] font-medium text-white transition-colors hover:bg-danger"
+            className={cn(
+              "h-[49px] w-[200px] rounded-field border border-line bg-danger-badge text-[13px] font-medium text-white hover:bg-danger active:bg-danger-hover",
+              PRESSABLE,
+            )}
           >
             Cancel all upcoming calls
           </button>

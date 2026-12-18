@@ -9,7 +9,7 @@ const FIELD_BASE =
   "w-full border bg-white text-ink-strong outline-none transition-colors placeholder:text-ink-tertiary disabled:bg-surface-subtle disabled:text-ink-disabled";
 
 const FIELD_STATE = {
-  valid: "border-line focus:border-ink-strong",
+  valid: "border-line hover:border-line-control focus:border-ink-strong",
   invalid: "border-danger-strong focus:border-danger-strong",
 };
 

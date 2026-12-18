@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { NotificationKind } from "@/lib/data";
 import { DEMO_NOTIFICATION_DELAY_MS, STORAGE_KEYS, readState } from "@/lib/demo";
+import { useExitPresence } from "@/components/ui/use-presence";
 import { CallNotificationCard } from "./call-notification-card";
 
 const NOTIFY_VALUES = ["upcoming", "started"] as const;
@@ -59,7 +60,8 @@ export function CallNotifications() {
   useEffect(() => () => window.clearTimeout(remindTimer.current), []);
 
   const fromQuery = requested && dismissedQuery !== query ? requested : null;
-  const shown = raised ?? fromQuery;
+  // The card keeps showing what it said while it lifts away after a dismiss.
+  const { present: shown, closing } = useExitPresence(raised ?? fromQuery);
   if (!shown) return null;
 
   const close = () => {
@@ -71,6 +73,7 @@ export function CallNotifications() {
     <CallNotificationCard
       key={shown}
       kind={shown}
+      closing={closing}
       onDismiss={close}
       onPrimary={() => {
         close();

@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useDismiss } from "@/components/ui/use-dismiss";
+import { usePresence } from "@/components/ui/use-presence";
 import { formatTime, TIME_SLOTS, type Minutes } from "./model";
 
 const OPTION_HEIGHT = 33;
@@ -36,6 +37,7 @@ export function TimeSelect({
   const listId = useId();
 
   useDismiss(rootRef, () => setOpen(false), open);
+  const dropdown = usePresence(open);
 
   useEffect(() => {
     if (autoFocus) triggerRef.current?.focus({ preventScroll: true });
@@ -112,8 +114,14 @@ export function TimeSelect({
         {formatTime(value)}
         <ChevronDown aria-hidden className="size-3.5 text-ink-tertiary" strokeWidth={1.5} />
       </button>
-      {open && (
-        <div className="absolute top-full left-[-1px] z-40 mt-12 w-[190px] rounded-field border border-line-warm bg-white shadow-popover animate-pop-in">
+      {dropdown.mounted && (
+        <div
+          inert={dropdown.closing || undefined}
+          className={cn(
+            "absolute top-full left-[-1px] z-40 mt-12 w-[190px] origin-top-left rounded-field border border-line-warm bg-white shadow-popover",
+            dropdown.closing ? "pointer-events-none animate-pop-out" : "animate-pop-in",
+          )}
+        >
           <ul
             ref={listRef}
             id={listId}

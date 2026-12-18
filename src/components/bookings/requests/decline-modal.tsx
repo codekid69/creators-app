@@ -4,30 +4,34 @@ import { useId, useState } from "react";
 import { WalletMinimal } from "lucide-react";
 import { declineReasons, type FanRequest } from "@/lib/data";
 import { cn } from "@/lib/cn";
-import { Button } from "@/components/ui/button";
+import { Button, PRESSABLE } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
+import { usePendingAction } from "@/components/ui/use-pending-action";
 import { declineCopy, fanPossessive } from "../copy";
 
 type DeclineModalProps = {
   request: FanRequest;
+  /** False while the modal fades back out. */
+  open: boolean;
   onClose: () => void;
   onConfirm: () => void;
 };
 
 /** C36: pick a reason, optionally leave a note, and decline. The fan is refunded. */
-export function DeclineModal({ request, onClose, onConfirm }: DeclineModalProps) {
+export function DeclineModal({ request, open, onClose, onConfirm }: DeclineModalProps) {
   const [reason, setReason] = useState<string>(declineReasons[0]);
   const [message, setMessage] = useState("");
   const [sendLink, setSendLink] = useState(true);
   const messageId = useId();
   const hintId = useId();
   const { firstName } = request;
+  const declining = usePendingAction();
 
   return (
     <Modal
-      open
+      open={open}
       onClose={onClose}
       title={declineCopy.title(firstName)}
       description={<span className="text-[12.75px]">{request.summary}</span>}
@@ -37,7 +41,7 @@ export function DeclineModal({ request, onClose, onConfirm }: DeclineModalProps)
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          onConfirm();
+          declining.run(onConfirm);
         }}
       >
         <fieldset className="mt-[13px]">
@@ -47,10 +51,11 @@ export function DeclineModal({ request, onClose, onConfirm }: DeclineModalProps)
               <label
                 key={option}
                 className={cn(
-                  "flex h-8 cursor-pointer items-center rounded-full border px-3 text-[13px] transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink-strong",
+                  "flex h-8 cursor-pointer items-center rounded-full border px-3 text-[13px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink-strong",
+                  PRESSABLE,
                   option === reason
                     ? "border-ink-strong bg-ink-strong text-white"
-                    : "border-line bg-white text-ink-strong hover:bg-surface-subtle",
+                    : "border-line bg-white text-ink-strong hover:border-line-control hover:bg-surface-subtle",
                 )}
               >
                 <input
@@ -114,7 +119,13 @@ export function DeclineModal({ request, onClose, onConfirm }: DeclineModalProps)
           <Button variant="secondary" className="h-[42px] w-[85px]" onClick={onClose}>
             {declineCopy.cancel}
           </Button>
-          <Button type="submit" variant="danger" className="w-[142px]">
+          <Button
+            type="submit"
+            variant="danger"
+            className="w-[142px]"
+            loading={declining.pending}
+            loadingLabel="Declining…"
+          >
             {declineCopy.confirm}
           </Button>
         </div>

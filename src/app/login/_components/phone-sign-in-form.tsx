@@ -6,6 +6,7 @@ import { Mail } from "lucide-react";
 import { AuthCard } from "@/components/auth/auth-card";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/input";
+import { usePendingAction } from "@/components/ui/use-pending-action";
 import { MethodSwitchLink } from "./method-switch-link";
 import { SignInHeader } from "./sign-in-header";
 import type { PhoneSignInState } from "./sign-in-states";
@@ -43,10 +44,11 @@ export function PhoneSignInForm({ initialState }: PhoneSignInFormProps) {
   const router = useRouter();
   const [phone, setPhone] = useState(initialState === "filled" ? FILLED_NUMBER : "");
   const canSubmit = isCompleteNumber(phone);
+  const submit = usePendingAction();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (canSubmit) router.push("/verify");
+    if (canSubmit) submit.run(() => router.push("/verify"));
   }
 
   return (
@@ -69,9 +71,18 @@ export function PhoneSignInForm({ initialState }: PhoneSignInFormProps) {
           placeholder="+91 00000 00000"
           className="text-ink"
           value={phone}
+          readOnly={submit.pending}
           onChange={(event) => setPhone(formatIndianMobile(event.target.value))}
         />
-        <Button type="submit" size="lg" fullWidth disabled={!canSubmit} className="mt-6">
+        <Button
+          type="submit"
+          size="lg"
+          fullWidth
+          disabled={!canSubmit}
+          loading={submit.pending}
+          loadingLabel="Sending code…"
+          className="mt-6"
+        >
           Send Code
         </Button>
       </form>

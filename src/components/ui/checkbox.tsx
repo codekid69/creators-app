@@ -28,7 +28,7 @@ export function Checkbox({
       <input
         id={inputId}
         type="checkbox"
-        className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-line-control bg-white transition-colors checked:border-ink-strong checked:bg-ink-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong disabled:cursor-not-allowed disabled:opacity-50"
+        className="peer absolute inset-0 m-0 cursor-pointer appearance-none rounded-[5px] border border-line-control bg-white transition-colors checked:border-ink-strong checked:bg-ink-strong enabled:not-checked:hover:border-ink-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-strong disabled:cursor-not-allowed disabled:opacity-50"
         {...props}
       />
       <Check

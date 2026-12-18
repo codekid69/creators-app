@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Phone, TrendingUp, Video } from "lucide-react";
 import { PageHeader } from "@/components/app/page-header";
-import { creator } from "@/lib/data";
+import { Avatar } from "@/components/ui/avatar";
+import { creator, fanRequests, upcomingCalls } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Home",
 };
 
-const STAT_CARDS = 4;
-const PANELS = 2;
-const PANEL_LINES = 6;
+const HOME_STATS = [
+  { label: "Earnings this month", value: "₹24,800", delta: "+18%" },
+  { label: "Calls this week", value: "6", delta: "+2" },
+  { label: "Page views", value: "1,284", delta: "+9%" },
+  { label: "Response rate", value: "96%", delta: "+4%" },
+] as const;
 
-/**
- * Home as drawn behind the call notifications (C51, C51b): greeting plus placeholder
- * cards. The dashboard itself is outside this prototype.
- */
+/** Home: greeting, this month at a glance, upcoming calls and requests waiting on a reply. */
 export default function HomePage() {
   return (
     <>
@@ -22,31 +25,80 @@ export default function HomePage() {
         Here&rsquo;s what&rsquo;s happening with your page today.
       </p>
 
-      <div aria-hidden className="mt-[23px] grid grid-cols-4 gap-4">
-        {Array.from({ length: STAT_CARDS }, (_, i) => (
-          <div key={i} className="h-[110px] rounded-panel border border-line px-5 pt-5">
-            <div className="h-2.5 w-[90px] rounded-full bg-line-control" />
-            <div className="mt-2.5 h-[22px] w-[60px] rounded-[6px] bg-line" />
-          </div>
+      <ul className="mt-[23px] grid grid-cols-2 gap-4 lg:grid-cols-4">
+        {HOME_STATS.map((stat) => (
+          <li key={stat.label} className="h-[110px] rounded-panel border border-line px-5 pt-5">
+            <p className="text-[14px] leading-5 text-ink-secondary">{stat.label}</p>
+            <p className="mt-1.5 text-[22px] leading-7 font-semibold text-ink-strong tabular-nums">{stat.value}</p>
+            <p className="mt-1 flex items-center gap-1 text-[13px] text-success">
+              <TrendingUp aria-hidden className="size-3.5" />
+              <span className="tabular-nums">{stat.delta}</span>
+              <span className="text-ink-secondary">vs last period</span>
+            </p>
+          </li>
         ))}
-      </div>
+      </ul>
 
-      <div aria-hidden className="mt-6 grid grid-cols-2 gap-4">
-        {Array.from({ length: PANELS }, (_, i) => (
-          <div key={i} className="flex h-[380px] flex-col gap-3 rounded-panel border border-line px-5 pt-5">
-            {Array.from({ length: PANEL_LINES }, (_, line) => (
-              <div
-                key={line}
-                className={
-                  line === 0
-                    ? "h-2.5 w-[320px] rounded-full bg-line-control"
-                    : `h-2.5 rounded-full bg-line ${line % 2 ? "w-[220px]" : "w-[320px]"}`
-                }
-              />
+      <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <section className="rounded-panel border border-line p-5" aria-labelledby="home-upcoming">
+          <PanelHeading id="home-upcoming" title="Upcoming calls" href="/bookings" />
+          <ul className="mt-3 divide-y divide-line">
+            {upcomingCalls.map((call) => {
+              const KindIcon = call.kind === "video" ? Video : Phone;
+              return (
+                <li key={call.id} className="flex items-center gap-3 py-3">
+                  <Avatar initials={call.initial} src={call.photo} tone="light" size={36} />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[14px] font-semibold text-ink-strong">{call.name}</p>
+                    <p className="mt-0.5 flex items-center gap-1.5 truncate text-[13px] text-ink-secondary">
+                      <KindIcon aria-hidden className="size-3.5 shrink-0" />
+                      {call.detail}
+                    </p>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-surface-subtle px-2.5 py-1 text-[12px] font-medium text-ink">
+                    {call.isToday ? "Today" : `${call.dayLabel.charAt(0)}${call.dayLabel.slice(1).toLowerCase()} ${call.dayNumber}`}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        <section className="rounded-panel border border-line p-5" aria-labelledby="home-requests">
+          <PanelHeading id="home-requests" title="Waiting on your reply" href="/bookings" />
+          <ul className="mt-3 divide-y divide-line">
+            {fanRequests.map((request) => (
+              <li key={request.id} className="flex items-center gap-3 py-3">
+                <Avatar initials={request.initial} src={request.photo} tone="light" size={36} />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[14px] font-semibold text-ink-strong">{request.name}</p>
+                  <p className="mt-0.5 truncate text-[13px] text-ink-secondary">
+                    {request.typeLabel} · {request.when}
+                  </p>
+                </div>
+                <div className="shrink-0 text-right">
+                  <p className="text-[14px] font-semibold text-ink-strong tabular-nums">{request.price}</p>
+                  <p className="text-[12px] text-ink-secondary">{request.respondIn}</p>
+                </div>
+              </li>
             ))}
-          </div>
-        ))}
+          </ul>
+        </section>
       </div>
     </>
+  );
+}
+
+function PanelHeading({ id, title, href }: { id: string; title: string; href: string }) {
+  return (
+    <div className="flex items-center justify-between">
+      <h2 id={id} className="text-[15px] font-semibold text-ink-strong">
+        {title}
+      </h2>
+      <Link href={href} className="inline-flex items-center gap-1 text-[13px] font-medium text-ink hover:text-ink-strong">
+        View all
+        <ArrowRight aria-hidden className="size-3.5" />
+      </Link>
+    </div>
   );
 }

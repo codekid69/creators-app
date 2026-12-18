@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { CloseButton } from "./close-button";
 import { Portal } from "./portal";
 import { useFocusTrap } from "./use-focus-trap";
+import { usePresence } from "./use-presence";
 
 type ModalProps = {
   open: boolean;
@@ -22,6 +23,7 @@ type ModalProps = {
 /**
  * Accessible dialog (C27, C36, C41, C42): dark scrim, Escape and the X close it, Tab stays
  * inside, focus returns to the opener. Put `data-autofocus` on the element to focus first.
+ * Keep it rendered and flip `open`, so the scrim can fade and the panel scale back out.
  */
 export function Modal({
   open,
@@ -36,15 +38,17 @@ export function Modal({
   const [panel, setPanel] = useState<HTMLDivElement | null>(null);
   const titleId = useId();
   const descriptionId = useId();
+  const { mounted, closing } = usePresence(open);
   useFocusTrap(panel, open, onClose);
 
-  if (!open) return null;
+  if (!mounted) return null;
 
   return (
     <Portal>
       <div
         className={cn(
-          "fixed inset-0 z-50 flex justify-center overflow-y-auto bg-scrim-modal p-4 animate-fade-in",
+          "fixed inset-0 z-50 flex justify-center overflow-y-auto bg-scrim-modal p-4",
+          closing ? "pointer-events-none animate-fade-out" : "animate-fade-in",
           top === undefined && "items-center",
         )}
         style={top === undefined ? undefined : { paddingTop: top }}
@@ -61,7 +65,8 @@ export function Modal({
           tabIndex={-1}
           style={{ maxWidth: width }}
           className={cn(
-            "relative h-fit w-full rounded-dialog bg-white p-7 shadow-modal outline-none animate-pop-in",
+            "relative h-fit w-full rounded-dialog bg-white p-7 shadow-modal outline-none",
+            closing ? "animate-pop-out" : "animate-pop-in",
             className,
           )}
         >

@@ -2,6 +2,7 @@
 
 import { Plus, Shield } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { PRESSABLE } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CopyHoursPopover } from "./copy-hours-popover";
 import { HoursEditor } from "./hours-editor";
@@ -135,7 +136,8 @@ function DayRow({
                 aria-label={`${day} ${formatRange(range)}, change`}
                 onClick={() => onStartEdit(index)}
                 className={cn(
-                  "h-[33px] rounded-control border bg-white px-3 text-[13px] font-medium text-ink-strong transition-colors hover:border-line-control",
+                  "h-[33px] rounded-control border bg-white px-3 text-[13px] font-medium text-ink-strong hover:border-line-control active:bg-surface-subtle",
+                  PRESSABLE,
                   edit?.index === index ? "border-ink-strong" : "border-line-control/90",
                 )}
               >
@@ -147,7 +149,10 @@ function DayRow({
                 type="button"
                 aria-label={`Add hours to ${day}`}
                 onClick={() => onStartEdit(null)}
-                className="inline-flex size-[30px] items-center justify-center rounded-control border border-line text-ink-strong transition-colors hover:bg-surface-subtle"
+                className={cn(
+                  "inline-flex size-[30px] items-center justify-center rounded-control border border-line text-ink-strong hover:bg-surface-subtle active:bg-surface-subtle-hover",
+                  PRESSABLE,
+                )}
               >
                 <Plus aria-hidden className="size-3.5" strokeWidth={1.75} />
               </button>

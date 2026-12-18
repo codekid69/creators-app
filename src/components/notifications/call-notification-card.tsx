@@ -7,6 +7,8 @@ import { CloseButton } from "@/components/ui/close-button";
 
 type CallNotificationCardProps = {
   kind: NotificationKind;
+  /** True while the card animates away after a dismiss. */
+  closing?: boolean;
   onPrimary: () => void;
   onSecondary: () => void;
   onDismiss: () => void;
@@ -15,6 +17,7 @@ type CallNotificationCardProps = {
 /** Top-right call notification: starts in 10 min (C51) or call started (C51b). */
 export function CallNotificationCard({
   kind,
+  closing = false,
   onPrimary,
   onSecondary,
   onDismiss,
@@ -26,7 +29,11 @@ export function CallNotificationCard({
     <section
       role={live ? "alert" : "status"}
       aria-label={copy.title}
-      className="fixed top-6 right-6 z-[60] w-[360px] rounded-dialog border border-line bg-white p-4 shadow-notification animate-toast-in"
+      inert={closing || undefined}
+      className={cn(
+        "fixed top-6 right-6 z-[60] w-[360px] rounded-dialog border border-line bg-white p-4 shadow-notification",
+        closing ? "pointer-events-none animate-notify-out" : "animate-notify-in",
+      )}
     >
       <CloseButton
         label="Dismiss notification"

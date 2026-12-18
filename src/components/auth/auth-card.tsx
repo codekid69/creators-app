@@ -25,19 +25,16 @@ export function AuthCardDivider({ className }: { className?: string }) {
   return <hr className={cn("-mx-12 my-8 border-0 border-t-2 border-line-divider", className)} />;
 }
 
-/** The checkered placeholder logo at the top of the 3a cards. */
+/** The Creators.app mark at the top of the sign-in cards. */
 export function AuthLogo({ className }: { className?: string }) {
   return (
     <div
       aria-hidden
-      className={cn("mx-auto size-[72px] rounded-full", className)}
-      style={{
-        backgroundColor: "#fafafa",
-        backgroundImage:
-          "conic-gradient(#ebebeb 25%, transparent 0 50%, #ebebeb 0 75%, transparent 0)",
-        backgroundSize: "9px 9px",
-        backgroundPosition: "0 0.5px",
-      }}
-    />
+      className={cn("mx-auto flex size-[72px] items-center justify-center rounded-full bg-ink-strong", className)}
+    >
+      <svg viewBox="0 0 64 64" className="size-10" fill="none">
+        <path d="M40.5 23.6a11 11 0 1 0 0 16.8" stroke="#fff" strokeWidth="6" strokeLinecap="round" />
+      </svg>
+    </div>
   );
 }

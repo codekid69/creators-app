@@ -9,6 +9,7 @@ import { AuthLayout } from "@/components/auth/auth-layout";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/input";
 import { OtpInput } from "@/components/ui/otp-input";
+import { usePendingAction } from "@/components/ui/use-pending-action";
 import { isCorrectOtp, OTP_LENGTH } from "@/lib/demo";
 import { ResendCode } from "./resend-code";
 
@@ -28,6 +29,7 @@ export function VerifyForm({ phone, initialState }: VerifyFormProps) {
   const router = useRouter();
   const [code, setCode] = useState(initialState ? FRAME_CODE : "");
   const [invalid, setInvalid] = useState(initialState === "error");
+  const submit = usePendingAction();
 
   function handleChange(next: string) {
     setCode(next);
@@ -36,8 +38,14 @@ export function VerifyForm({ phone, initialState }: VerifyFormProps) {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (isCorrectOtp(code)) router.push("/onboarding/profile");
-    else setInvalid(true);
+    submit.run(() => {
+      if (isCorrectOtp(code)) {
+        router.push("/onboarding/profile");
+      } else {
+        setInvalid(true);
+        submit.reset();
+      }
+    });
   }
 
   return (
@@ -46,7 +54,7 @@ export function VerifyForm({ phone, initialState }: VerifyFormProps) {
         <Link
           href="/login/phone"
           aria-label="Back"
-          className="-m-1 flex size-6 items-center justify-center rounded-full text-ink-tertiary hover:text-ink"
+          className="-m-1 flex size-6 items-center justify-center rounded-full text-ink-tertiary transition-colors hover:text-ink"
         >
           <ArrowLeft aria-hidden className="size-4" strokeWidth={1.5} />
         </Link>
@@ -78,6 +86,8 @@ export function VerifyForm({ phone, initialState }: VerifyFormProps) {
             size="lg"
             fullWidth
             disabled={code.length < OTP_LENGTH}
+            loading={submit.pending}
+            loadingLabel="Verifying…"
             className="mt-6"
           >
             Verify
