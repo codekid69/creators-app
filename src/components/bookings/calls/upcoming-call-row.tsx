@@ -1,0 +1,136 @@
+"use client";
+
+import { Clock, Ellipsis, Phone, Video } from "lucide-react";
+import { nextCall, type UpcomingCall } from "@/lib/data";
+import { cn } from "@/lib/cn";
+import { Avatar } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import type { CallState } from "../views";
+
+type UpcomingCallRowProps = {
+  call: UpcomingCall;
+  /** Timing of today's call; only that row shows it, with the join actions. */
+  state: CallState;
+  menuOpen: boolean;
+  menuId: string;
+  onToggleMenu: (trigger: HTMLButtonElement) => void;
+  onJoin: () => void;
+  onDetails: () => void;
+};
+
+/** One row of the UPCOMING list (C1, C48, C49, C50). */
+export function UpcomingCallRow({
+  call,
+  state,
+  menuOpen,
+  menuId,
+  onToggleMenu,
+  onJoin,
+  onDetails,
+}: UpcomingCallRowProps) {
+  const KindIcon = call.kind === "video" ? Video : Phone;
+
+  return (
+    <li className="flex items-center py-4 pr-[21px] pl-5">
+      <DateTile label={call.dayLabel} day={call.dayNumber} today={call.isToday} />
+      <Avatar
+        initials={call.initial}
+        src={call.photo}
+        tone="light"
+        size={24}
+        fontSize={13}
+        className="mt-[7px] ml-4 self-start font-semibold text-ink"
+      />
+      <div className="ml-2 min-w-0 flex-1">
+        <p className="text-[14px] leading-5 font-semibold text-ink-strong">{call.name}</p>
+        <p className="mt-0.5 flex items-center gap-2 text-[12.5px] leading-5 text-ink-secondary">
+          <KindIcon aria-hidden className="size-[13px] text-icon-muted" strokeWidth={1.5} />
+          {call.detail}
+        </p>
+      </div>
+      {call.isToday ? (
+        <TodayActions state={state} onJoin={onJoin} />
+      ) : (
+        <Button
+          variant="secondary"
+          onClick={onDetails}
+          className="h-9 rounded-field px-[14px] text-[13.5px]"
+        >
+          Details
+        </Button>
+      )}
+      <button
+        type="button"
+        aria-label={`More actions for the call with ${call.name}`}
+        aria-haspopup="menu"
+        aria-expanded={menuOpen}
+        aria-controls={menuOpen ? menuId : undefined}
+        onClick={(event) => onToggleMenu(event.currentTarget)}
+        className="ml-4 inline-flex size-[33px] items-center justify-center rounded-control text-ink transition-colors hover:bg-surface-subtle"
+      >
+        <Ellipsis aria-hidden className="size-4" strokeWidth={1.5} />
+      </button>
+    </li>
+  );
+}
+
+function DateTile({ label, day, today }: { label: string; day: string; today: boolean }) {
+  return (
+    <div
+      className={cn(
+        "flex h-[54px] w-14 shrink-0 flex-col items-center justify-center rounded-control",
+        today ? "bg-night text-white" : "bg-surface-subtle text-ink-strong",
+      )}
+    >
+      <span
+        className={cn(
+          "text-[10px] leading-3 font-medium tracking-[0.02em]",
+          today ? "text-night-label" : "text-ink-muted",
+        )}
+      >
+        {label}
+      </span>
+      <span className="mt-1 text-[18px] leading-[22px] font-semibold">{day}</span>
+    </div>
+  );
+}
+
+function TodayActions({ state, onJoin }: { state: CallState; onJoin: () => void }) {
+  const label = nextCall.states[state].rowStatus;
+
+  if (state === "default") {
+    return (
+      <p className="mr-[11px] flex items-center gap-[7px] text-[11.5px] leading-4 text-ink">
+        <Clock aria-hidden className="size-3" strokeWidth={1.5} />
+        {label}
+      </p>
+    );
+  }
+
+  const started = state === "started";
+  return (
+    <div className="flex items-center gap-4">
+      <span
+        className={cn(
+          "inline-flex h-7 items-center gap-[7px] rounded-full px-[10px] text-[11.5px] leading-none font-medium",
+          started ? "bg-live-soft text-live" : "bg-success-mint text-success-strong",
+        )}
+      >
+        {started ? (
+          <span aria-hidden className="size-1.5 rounded-full bg-danger" />
+        ) : (
+          <Clock aria-hidden className="size-3" strokeWidth={1.5} />
+        )}
+        {label}
+      </span>
+      <Button
+        variant={started ? "danger" : "primary"}
+        onClick={onJoin}
+        className="h-[34px] gap-2 rounded-field px-[14px] text-[13px]"
+      >
+        <Video aria-hidden className="size-[15px]" strokeWidth={1.5} />
+        {started ? "Join now" : "Join"}
+      </Button>
+    </div>
+  );
+}
