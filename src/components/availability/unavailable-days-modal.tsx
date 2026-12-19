@@ -152,7 +152,7 @@ function UnavailableDaysForm({ existing: existingAtOpen, initial, onCancel, onAd
                     aria-label={`${formatDayLabel(date)}${taken ? `, already unavailable (${taken.label})` : ""}`}
                     onClick={() => pick(date)}
                     className={cn(
-                      "flex h-9 w-full items-center justify-center text-[13px] tracking-[-0.01em] transition-colors disabled:cursor-not-allowed",
+                      "flex h-9 w-full items-center justify-center text-[13px] tracking-[-0.01em] transition-colors disabled:cursor-not-allowed pointer-coarse:h-11",
                       past ? "text-ink-disabled/70" : taken ? "text-ink-muted" : "text-ink-strong",
                       !inRange && !past && !taken && "rounded-control hover:bg-surface-subtle active:bg-surface-subtle-hover",
                       inRange && "bg-line font-semibold",

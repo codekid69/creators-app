@@ -90,7 +90,7 @@ export function MenuItem({ onSelect, icon, tone = "default", children }: MenuIte
       role="menuitem"
       onClick={onSelect}
       className={cn(
-        "flex h-9 items-center gap-2.5 rounded-control px-2.5 text-left text-[14px] transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle active:bg-surface-subtle-hover [&_svg]:size-4 [&_svg]:shrink-0",
+        "flex h-9 items-center gap-2.5 rounded-control px-2.5 text-left text-[14px] transition-colors pointer-coarse:h-11 hover:bg-surface-subtle focus-visible:bg-surface-subtle active:bg-surface-subtle-hover [&_svg]:size-4 [&_svg]:shrink-0",
         tone === "danger" ? "text-danger" : "text-ink-strong",
       )}
     >

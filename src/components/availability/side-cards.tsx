@@ -122,8 +122,8 @@ export function BarterCard() {
         Whether brands can offer you a product-exchange deal instead of a paid one — based on your Instagram
         follower count.
       </p>
-      <p className="mt-2 flex items-center gap-2 text-[13px] tracking-[-0.01em] leading-5 font-semibold whitespace-nowrap text-ink-strong">
-        <span aria-hidden className="size-2 shrink-0 rounded-full bg-ink-strong" />
+      <p className="mt-2 flex items-center gap-2 text-[13px] tracking-[-0.01em] leading-5 font-semibold whitespace-nowrap text-ink-strong max-xl:items-start max-xl:whitespace-normal">
+        <span aria-hidden className="size-2 shrink-0 rounded-full bg-ink-strong max-xl:mt-1.5" />
         Available to you — under 10,000 Instagram followers
       </p>
       <p className="mt-[9px] text-[12px] tracking-[-0.02em] leading-4 text-ink-secondary">

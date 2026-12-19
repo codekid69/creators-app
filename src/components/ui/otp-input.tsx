@@ -82,7 +82,7 @@ export function OtpInput({
       role="group"
       aria-label={label}
       aria-describedby={describedBy}
-      className={cn("flex justify-between", className)}
+      className={cn("flex justify-between max-sm:gap-2", className)}
     >
       {digits.map((digit, index) => (
         <input
@@ -102,7 +102,7 @@ export function OtpInput({
           aria-label={`Digit ${index + 1} of ${length}`}
           aria-invalid={invalid || undefined}
           className={cn(
-            "size-14 rounded-control border bg-white text-center text-[20px] caret-ink-strong outline-none transition-colors selection:bg-transparent",
+            "size-14 rounded-control border bg-white text-center text-[20px] caret-ink-strong outline-none transition-colors selection:bg-transparent max-sm:h-13 max-sm:w-auto max-sm:min-w-0 max-sm:flex-1",
             invalid
               ? "border-[1.5px] border-danger-strong text-danger-strong"
               : "border-line text-ink-strong hover:border-line-control focus:border-ink-strong",

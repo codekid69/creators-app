@@ -42,13 +42,13 @@ export function RequestCard({
     <article
       aria-label={`Request from ${request.name}`}
       className={cn(
-        "rounded-panel border bg-white px-5 pt-5 pb-5",
+        "rounded-panel border bg-white px-5 pt-5 pb-5 max-sm:px-4 max-sm:pt-4 max-sm:pb-4",
         selected ? "border-2 border-ink-strong" : "border-line",
       )}
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <Avatar initials={request.initial} src={request.photo} tone="light" size={24} className="text-[14px] font-medium" />
             <h3 className="text-[15px] leading-6 font-semibold text-ink-strong">{request.name}</h3>
             <span className="ml-1 flex items-center gap-1.5 text-[11px] leading-4 text-ink">
@@ -56,7 +56,7 @@ export function RequestCard({
               {request.typeLabel}
             </span>
           </div>
-          <p className="mt-0.5 pl-8 text-[13px] leading-5 text-ink-secondary">
+          <p className="mt-0.5 pl-8 text-[13px] leading-5 text-ink-secondary max-sm:pl-0">
             {request.handle} · {request.context}
           </p>
         </div>
@@ -75,8 +75,8 @@ export function RequestCard({
       </p>
 
       {conflictNote && (
-        <p className="mt-1.5 flex h-[22px] w-fit items-center gap-[7px] rounded-[6px] bg-surface-subtle px-[9px] text-[10.5px] leading-4 font-medium text-ink">
-          <Clock aria-hidden className="size-[11px]" strokeWidth={1.75} />
+        <p className="mt-1.5 flex h-[22px] w-fit items-center gap-[7px] rounded-[6px] bg-surface-subtle px-[9px] text-[10.5px] leading-4 font-medium text-ink max-sm:h-auto max-sm:items-start max-sm:py-[3px]">
+          <Clock aria-hidden className="size-[11px] shrink-0 max-sm:mt-[2.5px]" strokeWidth={1.75} />
           {conflictNote}
         </p>
       )}

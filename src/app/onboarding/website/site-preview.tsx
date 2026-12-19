@@ -32,7 +32,11 @@ export function SitePreview({ accent, fontFamily }: SitePreviewProps) {
   }
 
   return (
-    <figure className="h-[763px] w-[800px] shrink-0 overflow-hidden rounded-[16px] border border-line bg-white shadow-[0_2px_8px_rgb(24_23_29/0.05)]">
+    // From 1280px up the wrapper steps aside (display: contents) and the window sits at its drawn
+    // 800 x 763. Narrower screens scale the whole window down to the width available, keeping its
+    // proportions: tan(atan2(a, b)) turns the two lengths into the unitless ratio scale needs.
+    <div className="@container relative aspect-[800/763] w-full max-w-[800px] xl:contents">
+      <figure className="h-[763px] w-[800px] shrink-0 overflow-hidden rounded-[16px] border border-line bg-white shadow-[0_2px_8px_rgb(24_23_29/0.05)] max-xl:absolute max-xl:top-0 max-xl:left-0 max-xl:origin-top-left max-xl:[scale:min(1,tan(atan2(100cqw,800px)))]">
       <figcaption className="flex h-[43px] items-center gap-2 bg-surface-warm pl-[15px]">
         <span aria-hidden className="flex gap-2">
           {[0, 1, 2].map((dot) => (
@@ -79,7 +83,8 @@ export function SitePreview({ accent, fontFamily }: SitePreviewProps) {
           />
         </div>
       </div>
-    </figure>
+      </figure>
+    </div>
   );
 }
 

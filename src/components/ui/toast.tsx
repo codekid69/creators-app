@@ -108,13 +108,13 @@ function SuccessToast({
       style={{ bottom: "max(32px, calc(100vh - 992px))" }}
       inert={closing || undefined}
       className={cn(
-        "fixed left-1/2 z-[60] flex h-[41px] -translate-x-1/2 items-center gap-3 rounded-field bg-success-strong px-4 text-[13px] font-medium whitespace-nowrap text-white shadow-toast",
+        "fixed left-1/2 z-[60] flex h-[41px] -translate-x-1/2 items-center gap-3 rounded-field bg-success-strong px-4 text-[13px] font-medium whitespace-nowrap text-white shadow-toast max-sm:h-auto max-sm:min-h-[41px] max-sm:w-[calc(100vw-24px)] max-sm:py-2.5 max-sm:whitespace-normal",
         closing ? "pointer-events-none animate-toast-out" : "animate-toast-in",
         className,
       )}
     >
-      <Check aria-hidden className="size-4" strokeWidth={1.75} />
-      <span>{message}</span>
+      <Check aria-hidden className="size-4 shrink-0" strokeWidth={1.75} />
+      <span className="max-sm:flex-1">{message}</span>
       {action && (
         <button
           type="button"
@@ -122,7 +122,7 @@ function SuccessToast({
             action.onClick?.();
             onDismiss();
           }}
-          className="ml-1 rounded-sm font-semibold underline underline-offset-2 transition-opacity hover:opacity-80 focus-visible:outline-white active:opacity-70"
+          className="ml-1 shrink-0 rounded-sm font-semibold underline underline-offset-2 transition-opacity hover:opacity-80 focus-visible:outline-white active:opacity-70 max-sm:-my-2.5 max-sm:min-h-11 max-sm:px-1"
         >
           {action.label}
         </button>

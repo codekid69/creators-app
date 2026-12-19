@@ -14,7 +14,7 @@ const CARD = "rounded-[16px] border border-line bg-white shadow-[0_2px_8px_rgb(2
 /** "Make it yours": colour and font pickers, as native radio groups so arrow keys work. */
 export function CustomizePanel({ theme, onChange }: CustomizePanelProps) {
   return (
-    <section aria-labelledby="customize-title" className={cn(CARD, "h-[574px] px-7 pt-[26px]")}>
+    <section aria-labelledby="customize-title" className={cn(CARD, "h-[574px] px-7 pt-[26px] max-xl:h-auto max-xl:flex-1 max-xl:pb-7 max-sm:w-full max-sm:px-5 max-sm:pt-5")}>
       <h2 id="customize-title" className="text-[22px] leading-7 font-semibold text-ink">
         Make it yours
       </h2>
@@ -98,10 +98,10 @@ const BENEFITS = [
 /** The card under the pickers listing what the site is for. */
 export function WebsiteBenefits() {
   return (
-    <ul className={cn(CARD, "flex h-[172px] flex-col gap-[25px] px-7 pt-[30px]")}>
+    <ul className={cn(CARD, "flex h-[172px] flex-col gap-[25px] px-7 pt-[30px] max-xl:h-auto max-xl:flex-1 max-xl:gap-4 max-xl:pb-7 max-sm:w-full max-sm:px-5 max-sm:pt-5 max-sm:pb-5")}>
       {BENEFITS.map(({ icon: Icon, text }) => (
-        <li key={text} className="flex h-[18px] items-center gap-[14px] text-[17px] text-ink-secondary">
-          <Icon aria-hidden className="size-[17px] text-ink" strokeWidth={1.5} />
+        <li key={text} className="flex h-[18px] items-center gap-[14px] text-[17px] text-ink-secondary max-xl:h-auto max-xl:items-start max-xl:text-[15px] max-xl:leading-[21px]">
+          <Icon aria-hidden className="size-[17px] shrink-0 text-ink max-xl:mt-0.5" strokeWidth={1.5} />
           {text}
         </li>
       ))}

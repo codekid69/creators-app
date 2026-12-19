@@ -180,7 +180,7 @@ export function BookingsDashboard({
       )}
 
       <div
-        className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-6"
+        className="grid grid-cols-[minmax(0,1fr)_340px] items-start gap-6 max-xl:grid-cols-1 max-xl:gap-8"
         style={{ marginTop: spec.stats ? spec.gridTop : top }}
       >
         <div>
@@ -229,7 +229,10 @@ export function BookingsDashboard({
           </section>
         </div>
 
-        <aside aria-label="Overview" className="flex flex-col gap-4">
+        <aside
+          aria-label="Overview"
+          className="flex min-w-0 flex-col gap-4 max-xl:grid max-xl:grid-cols-2 max-xl:items-start max-sm:flex max-sm:items-stretch"
+        >
           {spec.aside.map((item) => (
             <AsideItem key={item} item={item} call={call} actions={actions} />
           ))}

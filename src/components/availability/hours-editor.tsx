@@ -51,13 +51,14 @@ export function HoursEditor({ day, initial, taken, onConfirm, onCancel, startOpe
         onChange={(end) => setRange((current) => ({ ...current, end }))}
         isInUse={(time) => time <= range.start || isTimeInUse(taken, time)}
       />
+      {/* On touch screens the 18px gaps space the two 26px buttons 44px apart, so their hit areas never overlap. */}
       <button
         type="button"
         aria-label="Add these hours"
         disabled={!valid}
         onClick={() => onConfirm(range)}
         className={cn(
-          "ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] bg-ink-strong text-white enabled:hover:bg-night-hover disabled:cursor-not-allowed disabled:opacity-40",
+          "ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] bg-ink-strong text-white enabled:hover:bg-night-hover disabled:cursor-not-allowed disabled:opacity-40 pointer-coarse:ml-[18px]",
           PRESSABLE,
         )}
       >
@@ -68,7 +69,7 @@ export function HoursEditor({ day, initial, taken, onConfirm, onCancel, startOpe
         aria-label="Cancel"
         onClick={onCancel}
         className={cn(
-          "ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] border border-line-warm text-ink-tertiary hover:bg-white hover:text-ink-strong",
+          "ml-2 inline-flex size-[26px] items-center justify-center rounded-[6px] border border-line-warm text-ink-tertiary hover:bg-white hover:text-ink-strong pointer-coarse:ml-[18px]",
           PRESSABLE,
         )}
       >

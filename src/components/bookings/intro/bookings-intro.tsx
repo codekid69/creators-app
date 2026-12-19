@@ -17,7 +17,7 @@ export function BookingsIntro({ onStart, onSetHours }: BookingsIntroProps) {
   const [hoursStep, agentStep] = introCopy.steps.items;
 
   return (
-    <div className="pt-2.5 pl-1.5">
+    <div className="pt-2.5 pl-1.5 max-lg:pt-0 max-lg:pl-0">
       <h1 className="text-[28px] leading-9 font-semibold tracking-[0.02em] text-ink-strong">
         {bookingsCopy.title}
       </h1>
@@ -25,7 +25,7 @@ export function BookingsIntro({ onStart, onSetHours }: BookingsIntroProps) {
 
       <section
         aria-labelledby="intro-headline"
-        className="relative mt-[21px] h-[403px] overflow-hidden rounded-[20px] bg-night pt-[54px] pl-14"
+        className="relative mt-[21px] h-[403px] overflow-hidden rounded-[20px] bg-night pt-[54px] pl-14 max-xl:h-auto max-xl:pr-10 max-xl:pb-12 max-sm:px-6 max-sm:pt-8 max-sm:pb-8"
       >
         <RequestPreview />
         <div className="relative max-w-[520px]">
@@ -34,13 +34,13 @@ export function BookingsIntro({ onStart, onSetHours }: BookingsIntroProps) {
           </p>
           <h2
             id="intro-headline"
-            className="mt-4 text-[38px] leading-[46px] font-semibold tracking-[0.035em] whitespace-nowrap text-white"
+            className="mt-4 text-[38px] leading-[46px] font-semibold tracking-[0.035em] whitespace-nowrap text-white max-sm:text-[28px] max-sm:leading-[34px] max-sm:tracking-[0.01em] max-sm:text-balance max-sm:whitespace-normal"
           >
             {introCopy.headline[0]}
             <br />
             {introCopy.headline[1]}
           </h2>
-          <p className="mt-[19px] text-[16px] leading-[25px] text-night-label">{introCopy.body}</p>
+          <p className="mt-[19px] text-[16px] leading-[25px] text-night-label max-sm:text-[15px] max-sm:leading-[23px]">{introCopy.body}</p>
           <Button
             variant="secondary"
             className="mt-[17px] h-12 rounded-field border-0 px-[22px] text-[15px] focus-visible:outline-white"
@@ -57,10 +57,10 @@ export function BookingsIntro({ onStart, onSetHours }: BookingsIntroProps) {
         aria-labelledby="get-started"
         className="mt-5 overflow-hidden rounded-dialog border border-line bg-white"
       >
-        <div className="flex h-[52px] items-center justify-between border-b border-line pr-[29px] pl-7">
+        <div className="flex h-[52px] items-center justify-between border-b border-line pr-[29px] pl-7 max-sm:h-auto max-sm:flex-col max-sm:items-start max-sm:gap-2 max-sm:px-5 max-sm:py-3.5">
           <h2
             id="get-started"
-            className="text-[11.5px] font-semibold tracking-[0.14em] text-ink-secondary"
+            className="text-[11.5px] font-semibold tracking-[0.14em] text-ink-secondary max-sm:tracking-[0.1em]"
           >
             {introCopy.steps.heading}
           </h2>
@@ -72,8 +72,8 @@ export function BookingsIntro({ onStart, onSetHours }: BookingsIntroProps) {
             {introCopy.steps.progress}
           </p>
         </div>
-        <ol className="grid h-[203px] grid-cols-2 divide-x divide-line">
-          <li className="pt-[26px] pl-7">
+        <ol className="grid h-[203px] grid-cols-2 divide-x divide-line max-xl:h-auto max-sm:grid-cols-1 max-sm:divide-x-0 max-sm:divide-y">
+          <li className="pt-[26px] pl-7 max-xl:pr-6 max-xl:pb-7 max-sm:px-5 max-sm:pt-5 max-sm:pb-6">
             <StepNumber value={1} />
             <h3 className="mt-2 text-[17.3px] leading-6 font-semibold text-ink-strong">
               {hoursStep.title}
@@ -84,9 +84,9 @@ export function BookingsIntro({ onStart, onSetHours }: BookingsIntroProps) {
               {hoursStep.action}
             </Button>
           </li>
-          <li className="pt-[26px] pr-10 pl-7">
+          <li className="pt-[26px] pr-10 pl-7 max-xl:pr-6 max-xl:pb-7 max-sm:px-5 max-sm:pt-5 max-sm:pb-6">
             <StepNumber value={2} />
-            <h3 className="mt-2 flex items-center gap-2.5 text-[17.3px] leading-6 font-semibold text-ink-strong">
+            <h3 className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[17.3px] leading-6 font-semibold text-ink-strong">
               {agentStep.title}
               <Pill className="font-normal text-[11px]">{agentStep.badge}</Pill>
             </h3>

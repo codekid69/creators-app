@@ -44,7 +44,7 @@ export function WeeklyHoursCard({
   return (
     <section
       aria-labelledby="weekly-hours-title"
-      className="rounded-dialog border border-line bg-white px-6 pt-[22px] pb-6"
+      className="rounded-dialog border border-line bg-white px-6 pt-[22px] pb-6 max-sm:px-4 max-sm:pt-5 max-sm:pb-4"
     >
       <h2 id="weekly-hours-title" className="text-[16px] leading-6 font-semibold text-ink-strong">
         Weekly hours
@@ -112,8 +112,20 @@ function DayRow({
   const otherRanges = ranges.filter((_, index) => index !== edit?.index);
 
   return (
-    <li className={cn("flex items-center border-b border-line last:border-b-0", enabled ? "py-3" : "pt-[14px] pb-2.5")}>
-      <div className={cn("flex w-[152px] shrink-0 items-center gap-4", enabled ? "h-[33px]" : "h-5")}>
+    <li
+      className={cn(
+        "flex items-center border-b border-line last:border-b-0",
+        // Phones: day and Copy share the first line, the hours wrap underneath at full width.
+        "max-sm:grid max-sm:grid-cols-[minmax(0,1fr)_auto] max-sm:gap-y-2.5 max-sm:py-3",
+        enabled ? "py-3" : "pt-[14px] pb-2.5",
+      )}
+    >
+      <div
+        className={cn(
+          "flex w-[152px] shrink-0 items-center gap-4 max-sm:w-auto",
+          enabled ? "h-[33px]" : "h-5 max-sm:h-[33px]",
+        )}
+      >
         <Checkbox className="flex" id={checkboxId} checked={enabled} onChange={(event) => onToggle(event.target.checked)} />
         <label
           htmlFor={checkboxId}
@@ -126,7 +138,7 @@ function DayRow({
         </label>
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col gap-3">
+      <div className="flex min-w-0 flex-1 flex-col gap-3 max-sm:col-span-2 max-sm:row-start-2 max-sm:pl-9">
         {enabled ? (
           <div className="flex flex-wrap items-center gap-2">
             {ranges.map((range, index) => (
@@ -136,7 +148,7 @@ function DayRow({
                 aria-label={`${day} ${formatRange(range)}, change`}
                 onClick={() => onStartEdit(index)}
                 className={cn(
-                  "h-[33px] rounded-control border bg-white px-3 text-[13px] font-medium text-ink-strong hover:border-line-control active:bg-surface-subtle",
+                  "h-[33px] rounded-control border bg-white px-3 text-[13px] font-medium whitespace-nowrap text-ink-strong hover:border-line-control active:bg-surface-subtle",
                   PRESSABLE,
                   edit?.index === index ? "border-ink-strong" : "border-line-control/90",
                 )}
@@ -175,7 +187,7 @@ function DayRow({
         )}
       </div>
 
-      <div className={cn("flex shrink-0 items-center", enabled ? "h-[33px]" : "h-5")}>
+      <div className={cn("flex shrink-0 items-center max-sm:col-start-2 max-sm:row-start-1", enabled ? "h-[33px]" : "h-5 max-sm:h-[33px]")}>
         <CopyHoursPopover source={entry} week={week} open={copyOpen} onOpenChange={onCopyOpenChange} onCopy={onCopy} />
       </div>
     </li>

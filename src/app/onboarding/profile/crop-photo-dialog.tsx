@@ -29,6 +29,8 @@ const zoomAt = (step: number) => MIN_ZOOM * Math.pow(1 / MIN_ZOOM, step / FIT_ST
 
 const SLIDER_CLASS = [
   "h-[18px] min-w-0 flex-1 cursor-pointer appearance-none bg-transparent",
+  // Touch: a 44px tall hit box around the same thin track; the negative margin keeps the row height.
+  "pointer-coarse:-my-[13px] pointer-coarse:h-11",
   "[&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full [&::-webkit-slider-runnable-track]:bg-line",
   "[&::-webkit-slider-thumb]:-mt-[7px] [&::-webkit-slider-thumb]:size-[18px] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#d9d9d9]",
   "[&::-moz-range-track]:h-1 [&::-moz-range-track]:rounded-full [&::-moz-range-track]:bg-line",

@@ -51,7 +51,7 @@ export function DeclineModal({ request, open, onClose, onConfirm }: DeclineModal
               <label
                 key={option}
                 className={cn(
-                  "flex h-8 cursor-pointer items-center rounded-full border px-3 text-[13px] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink-strong",
+                  "flex h-8 cursor-pointer items-center rounded-full border px-3 text-[13px] pointer-coarse:h-11 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink-strong",
                   PRESSABLE,
                   option === reason
                     ? "border-ink-strong bg-ink-strong text-white"

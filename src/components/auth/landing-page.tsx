@@ -31,7 +31,7 @@ export function LandingPage({ backdrop = false }: LandingPageProps) {
   return (
     <div className="min-h-[1396px] bg-white text-ink-strong" inert={backdrop || undefined}>
       <header className="sticky top-0 z-10 border-b border-line bg-white/85 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6">
+        <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-6 max-sm:px-4">
           <Link href="/" className="flex items-center gap-2.5" aria-label="Creators.app home">
             <span aria-hidden className="size-6 rounded-[6px] bg-ink-strong" />
             <span className="text-[16px] font-semibold">Creators.app</span>
@@ -43,15 +43,15 @@ export function LandingPage({ backdrop = false }: LandingPageProps) {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 max-sm:gap-2">
             {!backdrop && (
-              <Link href="/login" className="px-2 text-[14px] font-medium text-ink-strong hover:underline">
+              <Link href="/login" className="px-2 text-[14px] font-medium whitespace-nowrap text-ink-strong hover:underline max-[420px]:hidden">
                 Sign in
               </Link>
             )}
             <Link
               href="/login"
-              className="inline-flex h-9 items-center rounded-[8px] bg-ink-strong px-4 text-[14px] font-medium text-white transition-opacity hover:opacity-90"
+              className="inline-flex h-9 items-center rounded-[8px] bg-ink-strong px-4 text-[14px] font-medium whitespace-nowrap text-white transition-opacity hover:opacity-90"
             >
               Join as a Creator
             </Link>
@@ -60,28 +60,28 @@ export function LandingPage({ backdrop = false }: LandingPageProps) {
       </header>
 
       <main>
-        <section className="mx-auto flex max-w-[1200px] flex-col items-center px-6 pt-20 text-center">
+        <section className="mx-auto flex max-w-[1200px] flex-col items-center px-6 pt-20 text-center max-sm:px-4 max-sm:pt-12">
           <p className="rounded-full border border-line px-3 py-1 text-[12px] font-medium text-ink">
             Paid 1:1 calls for creators
           </p>
-          <h1 className="mt-5 max-w-[760px] text-[52px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance">
+          <h1 className="mt-5 max-w-[760px] text-[52px] leading-[1.08] font-semibold tracking-[-0.02em] text-balance max-sm:text-[38px]">
             Get paid for your time, and let brands come to you
           </h1>
-          <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-ink text-pretty">
+          <p className="mt-5 max-w-[600px] text-[18px] leading-[1.55] text-ink text-pretty max-sm:text-[16px]">
             Fans book paid video or voice calls with you. Brands book calls to talk collabs. You set
             the hours and prices, and approve every request.
           </p>
-          <div className="mt-8 flex items-center gap-3">
+          <div className="mt-8 flex items-center gap-3 max-sm:w-full max-sm:flex-col max-sm:items-stretch">
             <Link
               href="/login"
-              className="inline-flex h-11 items-center gap-2 rounded-[10px] bg-ink-strong px-5 text-[15px] font-medium text-white transition-opacity hover:opacity-90"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-[10px] bg-ink-strong px-5 text-[15px] font-medium whitespace-nowrap text-white transition-opacity hover:opacity-90"
             >
               Get started free
               <ArrowRight aria-hidden className="size-4" />
             </Link>
             <a
               href="#how-it-works"
-              className="inline-flex h-11 items-center rounded-[10px] border border-line px-5 text-[15px] font-medium text-ink-strong transition-colors hover:bg-surface-subtle"
+              className="inline-flex h-11 items-center justify-center rounded-[10px] border border-line px-5 text-[15px] font-medium whitespace-nowrap text-ink-strong transition-colors hover:bg-surface-subtle"
             >
               See how it works
             </a>

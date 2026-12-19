@@ -31,7 +31,7 @@ export function CallNotificationCard({
       aria-label={copy.title}
       inert={closing || undefined}
       className={cn(
-        "fixed top-6 right-6 z-[60] w-[360px] rounded-dialog border border-line bg-white p-4 shadow-notification",
+        "fixed top-6 right-6 z-[60] w-[360px] rounded-dialog border border-line bg-white p-4 shadow-notification max-sm:top-[max(12px,env(safe-area-inset-top))] max-sm:right-3 max-sm:left-3 max-sm:w-auto",
         closing ? "pointer-events-none animate-notify-out" : "animate-notify-in",
       )}
     >

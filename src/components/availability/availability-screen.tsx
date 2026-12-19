@@ -213,6 +213,7 @@ export function AvailabilityScreen({ state }: AvailabilityScreenProps) {
               value={draft.timezone}
               options={TIMEZONES}
               icon={<Globe aria-hidden className="size-3.5 text-ink" strokeWidth={1.5} />}
+              className="max-sm:[&>button]:flex-1 max-sm:[&>button>svg:last-child]:ml-auto"
               onChange={(timezone) => setDraft((current) => ({ ...current, timezone }))}
             />
             <Button
@@ -240,7 +241,14 @@ export function AvailabilityScreen({ state }: AvailabilityScreenProps) {
         />
       )}
 
-      <div className={cn("grid grid-cols-[minmax(0,1fr)_360px] items-start gap-6", tabbed ? "mt-[24px]" : "mt-[22px]")}>
+      <div
+        className={cn(
+          // Stacked below 1280px. Room at the bottom below the 1440 design width, and on screens shorter
+          // than the 1024px design height, so the floating booking page pill never covers the last card.
+          "grid grid-cols-[minmax(0,1fr)_360px] items-start gap-6 max-xl:grid-cols-1 max-[1439px]:pb-[72px] [@media(max-height:1023px)]:pb-[72px]",
+          tabbed ? "mt-[24px]" : "mt-[22px]",
+        )}
+      >
         <WeeklyHoursCard
           week={draft.week}
           edit={edit}
@@ -252,7 +260,7 @@ export function AvailabilityScreen({ state }: AvailabilityScreenProps) {
           onCopyFromChange={setCopyFrom}
           onCopy={copyHours}
         />
-        <div className="flex flex-col gap-4">
+        <div className="flex min-w-0 flex-col gap-4 max-xl:grid max-xl:grid-cols-2 max-xl:items-start max-sm:flex max-sm:items-stretch">
           <UnavailableDaysCard
             entries={draft.unavailable}
             onAdd={() => setUnavailableOpen(true)}

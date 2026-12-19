@@ -15,15 +15,33 @@ const ROW =
 
 /** Left sidebar from C1: logo, website link, grouped navigation and the account card. */
 export function Sidebar() {
+  return (
+    <aside className="sticky top-0 flex h-screen max-h-[1024px] w-[266px] shrink-0 flex-col overflow-y-auto border border-line-shell bg-surface-sidebar px-5 pt-6 max-lg:hidden">
+      <SidebarLogo />
+      <SidebarBody />
+    </aside>
+  );
+}
+
+/** The Creators.app mark and name, shared by the sidebar and the small-screen top bar. */
+export function SidebarLogo() {
+  return (
+    <div className="flex h-6 shrink-0 items-center gap-2">
+      <span aria-hidden className="size-6 rounded-[6px] bg-ink-strong" />
+      <span className="text-[16px] leading-6 font-semibold text-ink">Creators.app</span>
+    </div>
+  );
+}
+
+/**
+ * Everything under the logo: website link, navigation and the account card. The desktop sidebar
+ * and the small-screen drawer both render it, so the two never drift apart.
+ */
+export function SidebarBody() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 flex h-screen max-h-[1024px] w-[266px] shrink-0 flex-col overflow-y-auto border border-line-shell bg-surface-sidebar px-5 pt-6">
-      <div className="flex h-6 shrink-0 items-center gap-2">
-        <span aria-hidden className="size-6 rounded-[6px] bg-ink-strong" />
-        <span className="text-[16px] leading-6 font-semibold text-ink">Creators.app</span>
-      </div>
-
+    <>
       <p className="mt-[23px] text-[12px] leading-4 text-ink-tertiary">YOUR WEBSITE</p>
       <Link
         href="/onboarding/website"
@@ -62,7 +80,7 @@ export function Sidebar() {
           </span>
         </div>
       </div>
-    </aside>
+    </>
   );
 }
 

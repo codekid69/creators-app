@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { CloseButton } from "./close-button";
 import { Portal } from "./portal";
@@ -20,7 +20,8 @@ type SidePanelProps = {
 
 /**
  * Right-hand sheet over a light scrim (C23 View details). Same keyboard rules as Modal. It slides
- * in from the right edge and back out the same way when `open` turns false.
+ * in from the right edge and back out the same way when `open` turns false. On phones it takes
+ * the full screen width.
  */
 export function SidePanel({
   open,
@@ -53,9 +54,9 @@ export function SidePanel({
           aria-modal="true"
           aria-label={label}
           tabIndex={-1}
-          style={{ width }}
+          style={{ "--panel-width": `${width}px` } as CSSProperties}
           className={cn(
-            "absolute inset-y-0 right-0 flex max-w-full flex-col overflow-y-auto rounded-l-dialog bg-white shadow-panel outline-none",
+            "absolute inset-y-0 right-0 flex w-(--panel-width) max-w-full flex-col overflow-y-auto overscroll-contain rounded-l-dialog bg-white shadow-panel outline-none max-sm:w-full max-sm:rounded-none max-sm:pb-[env(safe-area-inset-bottom)]",
             closing ? "animate-panel-out" : "animate-panel-in",
             className,
           )}

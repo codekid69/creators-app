@@ -9,7 +9,8 @@ export function RequestPreview() {
   const { preview } = introCopy;
 
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 select-none">
+    // Below 1280px the hero is too narrow for the tilted card beside the copy, so it is left out.
+    <div aria-hidden className="pointer-events-none absolute inset-0 select-none max-xl:hidden">
       {RINGS.map((size) => (
         <span
           key={size}

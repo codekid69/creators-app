@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "@/components/ui/button";
+import { SHEET_PANEL, SHEET_SCRIM } from "@/components/ui/modal";
 import { Portal } from "@/components/ui/portal";
 import { useFocusTrap } from "@/components/ui/use-focus-trap";
 import { useExitPresence } from "@/components/ui/use-presence";
@@ -46,6 +47,7 @@ export function UnsavedChangesDialog({ reason, onDiscard, onSave, onStay }: Unsa
       <div
         className={cn(
           "fixed inset-0 z-50 flex items-center justify-center bg-scrim-modal p-4",
+          SHEET_SCRIM,
           closing ? "pointer-events-none animate-fade-out" : "animate-fade-in",
         )}
         onMouseDown={(event) => {
@@ -61,7 +63,8 @@ export function UnsavedChangesDialog({ reason, onDiscard, onSave, onStay }: Unsa
           tabIndex={-1}
           className={cn(
             "w-full max-w-[440px] rounded-dialog bg-white px-6 pt-[25px] pb-[23px] shadow-modal outline-none",
-            closing ? "animate-pop-out" : "animate-pop-in",
+            SHEET_PANEL,
+            closing ? "animate-pop-out max-sm:animate-sheet-out" : "animate-pop-in max-sm:animate-sheet-in",
           )}
         >
           <h2 id={titleId} className="text-[19px] leading-7 font-semibold text-ink-strong">

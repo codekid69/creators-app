@@ -144,7 +144,7 @@ export function TimeSelect({
                   onMouseDown={(event) => event.preventDefault()}
                   onClick={() => choose(time)}
                   className={cn(
-                    "flex h-8 shrink-0 items-center justify-between rounded-control px-2.5 text-[14px]",
+                    "flex h-8 shrink-0 items-center justify-between rounded-control px-2.5 text-[14px] pointer-coarse:h-11",
                     inUse ? "cursor-not-allowed text-ink-disabled/70" : "cursor-pointer text-ink-strong",
                     selected && "bg-surface-active font-medium",
                     !selected && time === active && "bg-surface-subtle",

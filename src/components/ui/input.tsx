@@ -13,9 +13,10 @@ const FIELD_STATE = {
   invalid: "border-danger-strong focus:border-danger-strong",
 };
 
+/** Touch screens get 16px text (iOS Safari zooms into anything smaller on focus) and a 44px field. */
 const INPUT_SIZES: Record<InputSize, string> = {
   lg: "h-14 rounded-control px-4 text-[16px]",
-  md: "h-10 rounded-control px-3 text-[14px]",
+  md: "h-10 rounded-control px-3 text-[14px] pointer-coarse:h-11 pointer-coarse:text-[16px]",
 };
 
 export type InputProps = Omit<ComponentPropsWithoutRef<"input">, "size"> & {
@@ -62,7 +63,7 @@ export function Textarea({ invalid = false, className, ...props }: TextareaProps
       aria-invalid={invalid || undefined}
       className={cn(
         FIELD_BASE,
-        "min-h-[90px] resize-none rounded-field px-4 py-3 text-[14px] leading-[21px]",
+        "min-h-[90px] resize-none rounded-field px-4 py-3 text-[14px] leading-[21px] pointer-coarse:text-[16px]",
         FIELD_STATE[invalid ? "invalid" : "valid"],
         className,
       )}

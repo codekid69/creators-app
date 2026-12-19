@@ -25,13 +25,13 @@ export default function HomePage() {
         Here&rsquo;s what&rsquo;s happening with your page today.
       </p>
 
-      <ul className="mt-[23px] grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <ul className="mt-[23px] grid grid-cols-2 gap-4 max-sm:gap-3 xl:grid-cols-4">
         {HOME_STATS.map((stat) => (
-          <li key={stat.label} className="h-[110px] rounded-panel border border-line px-5 pt-5">
+          <li key={stat.label} className="h-[110px] rounded-panel border border-line px-5 pt-5 max-sm:h-auto max-sm:p-4">
             <p className="text-[14px] leading-5 text-ink-secondary">{stat.label}</p>
             <p className="mt-1.5 text-[22px] leading-7 font-semibold text-ink-strong tabular-nums">{stat.value}</p>
-            <p className="mt-1 flex items-center gap-1 text-[13px] text-success">
-              <TrendingUp aria-hidden className="size-3.5" />
+            <p className="mt-1 flex flex-wrap items-center gap-x-1 text-[13px] text-success">
+              <TrendingUp aria-hidden className="size-3.5 shrink-0" />
               <span className="tabular-nums">{stat.delta}</span>
               <span className="text-ink-secondary">vs last period</span>
             </p>

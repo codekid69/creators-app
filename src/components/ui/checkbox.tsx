@@ -23,8 +23,10 @@ export function Checkbox({
   const autoId = useId();
   const inputId = id ?? autoId;
 
+  // The box is a label for its own input, so on touch screens it picks up the shared 44px hit area
+  // (see globals.css) while the drawn square keeps its frame size.
   const box = (
-    <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
+    <label htmlFor={inputId} className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
       <input
         id={inputId}
         type="checkbox"
@@ -36,7 +38,7 @@ export function Checkbox({
         strokeWidth={2.25}
         className="pointer-events-none absolute inset-0 m-auto hidden size-[70%] text-white peer-checked:block"
       />
-    </span>
+    </label>
   );
 
   if (!label) return <span className={className}>{box}</span>;

@@ -132,7 +132,7 @@ export function Select({
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => choose(option)}
               className={cn(
-                "flex h-9 cursor-pointer items-center justify-between gap-6 rounded-control px-2.5 text-[14px] whitespace-nowrap text-ink-strong",
+                "flex h-9 cursor-pointer items-center justify-between gap-6 rounded-control px-2.5 text-[14px] whitespace-nowrap text-ink-strong pointer-coarse:h-11",
                 index === activeIndex && "bg-surface-subtle",
               )}
             >

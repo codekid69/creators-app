@@ -154,7 +154,7 @@ function DayOption({ day, checked, disabled, hint, onToggle }: DayOptionProps) {
   return (
     <label
       className={cn(
-        "flex h-9 items-center gap-2.5 text-[13px] tracking-[-0.01em]",
+        "flex h-9 items-center gap-2.5 text-[13px] tracking-[-0.01em] pointer-coarse:h-11",
         disabled ? "cursor-not-allowed text-ink-muted" : "cursor-pointer text-ink",
       )}
     >

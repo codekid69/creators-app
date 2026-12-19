@@ -1,11 +1,18 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
+import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { CloseButton } from "./close-button";
 import { Portal } from "./portal";
 import { useFocusTrap } from "./use-focus-trap";
 import { usePresence } from "./use-presence";
+
+/** Phone layout shared by every dialog: the scrim pins the panel to the bottom edge. */
+export const SHEET_SCRIM = "max-sm:items-end max-sm:overflow-hidden max-sm:p-0 max-sm:pt-6";
+
+/** Phone layout of the panel: full width, square bottom corners, scrolls inside, clears the home bar. */
+export const SHEET_PANEL =
+  "max-sm:max-h-full max-sm:max-w-none max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:rounded-b-none max-sm:pb-[max(24px,env(safe-area-inset-bottom))]";
 
 type ModalProps = {
   open: boolean;
@@ -24,6 +31,7 @@ type ModalProps = {
  * Accessible dialog (C27, C36, C41, C42): dark scrim, Escape and the X close it, Tab stays
  * inside, focus returns to the opener. Put `data-autofocus` on the element to focus first.
  * Keep it rendered and flip `open`, so the scrim can fade and the panel scale back out.
+ * On phones it becomes a full-width bottom sheet that scrolls on its own.
  */
 export function Modal({
   open,
@@ -49,9 +57,15 @@ export function Modal({
         className={cn(
           "fixed inset-0 z-50 flex justify-center overflow-y-auto bg-scrim-modal p-4",
           closing ? "pointer-events-none animate-fade-out" : "animate-fade-in",
-          top === undefined && "items-center",
+          top === undefined ? "items-center" : "pt-(--modal-top)",
+          SHEET_SCRIM,
         )}
-        style={top === undefined ? undefined : { paddingTop: top }}
+        style={
+          {
+            "--modal-width": `${width}px`,
+            ...(top === undefined ? {} : { "--modal-top": `${top}px` }),
+          } as CSSProperties
+        }
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) onClose();
         }}
@@ -63,10 +77,10 @@ export function Modal({
           aria-labelledby={titleId}
           aria-describedby={description ? descriptionId : undefined}
           tabIndex={-1}
-          style={{ maxWidth: width }}
           className={cn(
-            "relative h-fit w-full rounded-dialog bg-white p-7 shadow-modal outline-none",
-            closing ? "animate-pop-out" : "animate-pop-in",
+            "relative h-fit w-full max-w-(--modal-width) rounded-dialog bg-white p-7 shadow-modal outline-none",
+            SHEET_PANEL,
+            closing ? "animate-pop-out max-sm:animate-sheet-out" : "animate-pop-in max-sm:animate-sheet-in",
             className,
           )}
         >
